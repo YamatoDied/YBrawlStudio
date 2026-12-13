@@ -22,6 +22,7 @@ type Settings struct {
 	Seeded   bool   `json:"seeded"`   // ready-made overlays were created once
 	Tidied   bool   `json:"tidied"`   // 1.2: untouched old ready-made overlays were moved to the archive once
 	Restored bool   `json:"restored"` // 1.2.6: those archived old overlays were brought back once
+	Fixed140 bool   `json:"fixed140"` // 1.4.0: ranked overlays got the cleaner battle log, no bobbing, "this session" wording
 	Year     int    `json:"year"`     // year the account was made, typed by the user (the game doesn't tell it); 0 = not set
 }
 

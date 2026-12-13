@@ -7,9 +7,9 @@ const L = {
     g_player: 'Гравець', conn_t: 'Підключення', g_profile: 'Профіль', more: 'Ще', copy_obs: 'Для OBS',
     copy_obs_t: 'Скопіювати посилання для OBS', copied_obs: 'Посилання скопійовано, встав його в OBS',
     add_hint: 'Тисни, щоб додати на полотно', empty_canvas: 'Полотно порожнє. Додай щось зі списку «Додати» зліва',
-    keys_t: 'Клавіші', import_t: 'Відкрити оверлей з файлу .json', privacy: 'Ключ і тег зберігаються лише на цьому комп’ютері.',
+    keys_t: 'Клавіші', import_t: 'Відкрити оверлей з файлу .json', privacy: 'Ключ і тег зберігаються на цьому комп’ютері. Ключ надсилається тільки грі, а з увімкненим посередником — через RoyaleAPI.',
     nav_home: 'Оверлеї', nav_ws: 'Майстерня', nav_set: 'Налаштування', nav_gal: 'Від гравців', publish: 'Опублікувати', pill_t: 'натисни, щоб відкрити налаштування',
-    st_nokey: 'Додай ключ у налаштуваннях', st_notag: 'Вкажи свій тег гравця', st_loading: 'Завантажую дані…',
+    hero_load: 'Завантажую твій профіль з Brawl Stars…', hero_load_sub: 'Це займає кілька секунд, потім цифри з’являться тут і в OBS самі.', st_nokey: 'Додай ключ у налаштуваннях', st_notag: 'Вкажи свій тег гравця', st_loading: 'Завантажую дані…',
     st_ok: 'Дані оновлено о {t}', st_badkey: 'Ключ не підходить', st_notfound: 'Гравця з таким тегом не знайдено',
     st_maintenance: 'Сервери гри на обслуговуванні', st_ratelimit: 'Забагато запитів, чекаю', st_network: 'Немає зв’язку з сервером',
     st_error: 'Помилка на боці гри',
@@ -42,7 +42,7 @@ const L = {
     pick_preset: 'Обери основу', pick_sub: 'Усе в будь-якому оверлеї можна змінити в майстерні.', name: 'Назва', create: 'Створити',
     builtin: 'Готові', mine: 'Мої шаблони',
     import_bad: 'Цей файл не схожий на оверлей', imported: 'Оверлей імпортовано',
-    set_title: 'Налаштування', set_sub: 'Ключ і тег зберігаються лише на цьому комп’ютері.',
+    set_title: 'Налаштування', set_sub: 'Ключ і тег зберігаються на цьому комп’ютері. Ключ надсилається тільки грі, а з увімкненим посередником — через RoyaleAPI.',
     conn: 'Підключення до Brawl Stars', key: 'Ключ API', key_saved: 'Ключ збережено (закінчується на …{h})', key_ph: 'Встав сюди весь ключ (починається з eyJ)',
     key_new: 'Щоб замінити, встав новий ключ', tag: 'Тег гравця', tag_ph: 'наприклад #2Q0PLY8', save_check: 'Зберегти й перевірити',
     reset_p: 'Скинути дані профілю', reset_p_hint: 'Стирає тег, ключ, рік акаунту, лічильник матчів і історію Ело. Оверлеї й пресети залишаються.',
@@ -110,9 +110,9 @@ const L = {
     g_player: 'Player', conn_t: 'Connection', g_profile: 'Profile', more: 'More', copy_obs: 'For OBS',
     copy_obs_t: 'Copy the link for OBS', copied_obs: 'Link copied, paste it into OBS',
     add_hint: 'Click to add it to the canvas', empty_canvas: 'The canvas is empty. Add something from the “Add” list on the left',
-    keys_t: 'Keys', import_t: 'Open an overlay from a .json file', privacy: 'Your key and tag are stored only on this computer.',
+    keys_t: 'Keys', import_t: 'Open an overlay from a .json file', privacy: 'Your key and tag are stored on this computer. The key is sent only to the game, or through RoyaleAPI when the proxy is on.',
     nav_home: 'Overlays', nav_ws: 'Workshop', nav_set: 'Settings', nav_gal: 'From players', publish: 'Publish', pill_t: 'click to open Settings',
-    st_nokey: 'Add your key in Settings', st_notag: 'Enter your player tag', st_loading: 'Loading data…',
+    hero_load: 'Loading your profile from Brawl Stars…', hero_load_sub: 'This takes a few seconds, then the numbers show up here and in OBS by themselves.', st_nokey: 'Add your key in Settings', st_notag: 'Enter your player tag', st_loading: 'Loading data…',
     st_ok: 'Updated at {t}', st_badkey: 'The key doesn’t work', st_notfound: 'No player with this tag',
     st_maintenance: 'Game servers are under maintenance', st_ratelimit: 'Too many requests, waiting', st_network: 'Can’t reach the server',
     st_error: 'Error on the game’s side',
@@ -145,7 +145,7 @@ const L = {
     pick_preset: 'Pick a starting point', pick_sub: 'Everything in any overlay can be changed in the workshop.', name: 'Name', create: 'Create',
     builtin: 'Ready-made', mine: 'My templates',
     import_bad: 'This file doesn’t look like an overlay', imported: 'Overlay imported',
-    set_title: 'Settings', set_sub: 'Your key and tag are stored only on this computer.',
+    set_title: 'Settings', set_sub: 'Your key and tag are stored on this computer. The key is sent only to the game, or through RoyaleAPI when the proxy is on.',
     conn: 'Brawl Stars connection', key: 'API key', key_saved: 'Key saved (ends in …{h})', key_ph: 'Paste the whole key here (starts with eyJ)',
     key_new: 'Paste a new key to replace it', tag: 'Player tag', tag_ph: 'e.g. #2Q0PLY8', save_check: 'Save and check',
     reset_p: 'Reset profile data', reset_p_hint: 'Clears the tag, key, account year, match counter and Elo history. Overlays and presets stay.',
@@ -251,6 +251,42 @@ Object.assign(L.en, {
   delta_on: 'Elo each match gave', delta_size: 'Number size', delta_hint: 'Under each match: +Elo or −Elo (trophies for normal games). The app works it out while it runs, so older matches may have no number.'
 });
 
+// 1.3.1: simpler screens.
+Object.assign(L.uk, {
+  nav_home: 'Мої оверлеї', nav_gal: 'Галерея', sec_all: 'Мої оверлеї',
+  home_sub: 'Натисни «Копіювати для OBS» і встав посилання в OBS як джерело «Браузер». Зміни з’являються на стрімі самі.',
+  copy_obs: 'Копіювати для OBS', edit: 'Змінити', share: 'Поділитися', all_stats: 'Уся статистика',
+  back_home: 'Мої оверлеї', undo_s: 'Скасувати', redo_s: 'Повторити', ws_tab_add: 'Додати', ws_tab_list: 'На оверлеї',
+  list_hint: 'Усе, що є на оверлеї. Верхнє в списку лежить поверх інших. Перетягни, щоб змінити порядок.',
+  add_hint2: 'Натисни, і це з’явиться на картинці. Потім перетягни мишкою куди треба.',
+  cat_rank: 'Ранг і текст', cat_games: 'Матчі', cat_prof: 'Профіль і бійці', cat_deco: 'Прикраси',
+  d_rankIcon: 'Значок твого рангу', d_bar: 'Скільки лишилось до цілі', d_text: 'Будь-який напис або твої цифри', d_chip: 'Напис на кольоровій плашці',
+  d_games: 'Перемоги й поразки поспіль', d_streak: 'Скільки перемог підряд', d_fire: 'Лічильник перемог 2:0', d_stats: 'Кубки, перемоги, рівень',
+  d_brawlers: 'Твої бійці та їхні кубки', d_brawler: 'Картинка одного бійця', d_avatar: 'Твій значок профілю', d_fame: 'Значок слави',
+  d_panel: 'Фон-підкладка під усе', d_icon: 'Кубок, зірка, корона…', d_image: 'Своя картинка з комп’ютера', d_rankup: 'Святкування нового рангу',
+  num_mine: 'Мої цифри', num_demo: 'Приклад', el_settings: 'Налаштування', more_look: 'Більше вигляду', more_text: 'Більше для тексту',
+  pos_more: 'Розташування, розмір, порядок', other: 'Інші дії', click_tip: 'Клацни будь-що на картинці, щоб змінити. Тягни мишкою, щоб пересунути.',
+  size_wh: 'Розмір (ширина × висота)', dup_btn: 'Копія', del_btn: 'Видалити',
+  ins_data: 'Вставити свої дані', src_rank: 'До рангу', src_trophies: 'До тисячі трофеїв', src_goal: 'До цілі'
+});
+Object.assign(L.en, {
+  nav_home: 'My overlays', nav_gal: 'Gallery', sec_all: 'My overlays',
+  home_sub: 'Press “Copy for OBS” and paste the link into OBS as a “Browser” source. Changes show on stream by themselves.',
+  copy_obs: 'Copy for OBS', edit: 'Edit', share: 'Share', all_stats: 'All stats',
+  back_home: 'My overlays', undo_s: 'Undo', redo_s: 'Redo', ws_tab_add: 'Add', ws_tab_list: 'On the overlay',
+  list_hint: 'Everything on the overlay. The top of the list lies above the rest. Drag to reorder.',
+  add_hint2: 'Press and it appears on the picture. Then drag it where you want.',
+  cat_rank: 'Rank and text', cat_games: 'Matches', cat_prof: 'Profile and brawlers', cat_deco: 'Decoration',
+  d_rankIcon: 'Your rank badge', d_bar: 'How much is left to a goal', d_text: 'Any words or your numbers', d_chip: 'Words on a colour plate',
+  d_games: 'Recent wins and losses', d_streak: 'Wins in a row', d_fire: '2-0 wins counter', d_stats: 'Trophies, wins, level',
+  d_brawlers: 'Your brawlers and trophies', d_brawler: 'Picture of one brawler', d_avatar: 'Your profile icon', d_fame: 'Fame badge',
+  d_panel: 'A backdrop under everything', d_icon: 'Trophy, star, crown…', d_image: 'Your own picture', d_rankup: 'New rank celebration',
+  num_mine: 'My numbers', num_demo: 'Example', el_settings: 'Settings', more_look: 'More look options', more_text: 'More text options',
+  pos_more: 'Position, size, order', other: 'Other actions', click_tip: 'Click anything on the picture to change it. Drag to move it.',
+  size_wh: 'Size (width × height)', dup_btn: 'Copy', del_btn: 'Delete',
+  ins_data: 'Insert your data', src_rank: 'To rank', src_trophies: 'To 1000 trophies', src_goal: 'To a goal'
+});
+
 // ===================== icons =====================
 // Thin line icons drawn in code, so the app has one calm look and no emoji.
 const IC = (() => {
@@ -294,6 +330,7 @@ const IC = (() => {
     rankIcon: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M10 9v6M14 9v6"/>',
     icon: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
     bar: '<rect x="3" y="9" width="18" height="6" rx="3"/><path d="M5.5 12h8"/>',
+    record: '<path d="M3 12l3 3 5-6M14 9l6 6M20 9l-6 6"/>',
     games: '<rect x="3" y="8" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="8" rx="1"/><rect x="17" y="8" width="4" height="8" rx="1"/>',
     fire: '<path d="M12 21c4 0 7-2.7 7-6.5 0-3.5-2.5-5.5-3.5-8.5-1 2-2 3-3.5 3.5C12 7 11 4.5 9 3c.3 3.5-4 6-4 11.5C5 18.3 8 21 12 21z"/>',
     stats: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/>',
@@ -307,13 +344,15 @@ const IC = (() => {
   };
   return name => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (P[name] || P.panel) + '</svg>';
 })();
-const TYPE_ORDER = ['text', 'chip', 'rankIcon', 'bar', 'games', 'streak', 'stats', 'brawlers', 'fame', 'panel', 'icon', 'fire', 'brawler', 'avatar', 'image', 'rankup'];
+// What can be added, grouped by what a streamer is looking for.
+const CATS = [['cat_rank', ['rankIcon', 'bar', 'text', 'chip']], ['cat_games', ['record', 'games', 'streak', 'fire']],
+  ['cat_prof', ['stats', 'brawlers', 'brawler', 'avatar', 'fame']], ['cat_deco', ['panel', 'icon', 'image', 'rankup']]];
 
 // ===================== state =====================
 const S = {
   lang: 'uk', view: 'home', server: null, overlays: [], data: null,
   cur: null, sel: null, zoom: 1, fitZoom: true, bg: 'checker', snap: true, demo: false, addTab: 'el', more: {}, archOpen: false,
-  undo: [], redo: [], clip: null, dirty: new Set(), saveTimer: null, saving: false
+  wsTab: 'add', moreStats: false, undo: [], redo: [], clip: null, dirty: new Set(), saveTimer: null, saving: false
 };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -408,7 +447,7 @@ function statusInfo() {
   if (st.state !== 'ok' && st.last && new Date(st.last).getFullYear() > 2000) text += ' · ' + t('st_ok', { t: new Date(st.last).toLocaleTimeString(S.lang === 'en' ? 'en-US' : 'uk-UA', { hour: '2-digit', minute: '2-digit' }) });
   return { cls, text, state: st.state };
 }
-const TABS = [['home', 'nav_home', 'grid'], ['ws', 'nav_ws', 'edit'], ['gal', 'nav_gal', 'globe'], ['set', 'nav_set', 'gear']];
+const TABS = [['home', 'nav_home', 'grid'], ['gal', 'nav_gal', 'globe'], ['set', 'nav_set', 'gear']];
 function renderSide() {
   const s = statusInfo();
   return '<aside class="sidebar"><div class="brand" title="YBrawl Studio"><img class="mark" src="/studio/icon.png" alt=""><div class="bt"><b>YBRAWL</b><span>STUDIO</span></div></div>' +
@@ -428,14 +467,14 @@ function refreshPill() {
 function render() {
   document.documentElement.lang = S.lang === 'en' ? 'en' : 'uk';
   const app = $('#app');
-  app.innerHTML = '<div class="shell' + (S.view === 'ws' ? ' compact' : '') + '">' + renderSide() + '<div id="main" class="main"></div></div>';
+  app.innerHTML = '<div class="shell">' + (S.view === 'ws' ? '' : renderSide()) + '<div id="main" class="main"></div></div>';
   $$('[data-nav]', app).forEach(b => b.onclick = () => go(b.dataset.nav));
   $$('[data-lang]', app).forEach(b => b.onclick = async () => {
     S.lang = b.dataset.lang; render();
     await api('POST', '/api/settings', { lang: S.lang }).catch(() => { });
   });
-  $('#pill').onclick = () => go('set');
-  $('#newBtn').onclick = () => newOverlayDialog();
+  if ($('#pill')) $('#pill').onclick = () => go('set');
+  if ($('#newBtn')) $('#newBtn').onclick = () => newOverlayDialog();
   if (S.view === 'home') renderHome();
   else if (S.view === 'ws') renderWorkshop();
   else if (S.view === 'gal') renderCommunity();
@@ -458,22 +497,32 @@ function fmtDur(sec) {
   const m = Math.round((sec || 0) / 60), h = Math.floor(m / 60);
   return S.lang === 'en' ? (h ? h + 'h ' + (m % 60) + 'm' : m + 'm') : (h ? h + ' год ' + (m % 60) + ' хв' : m + ' хв');
 }
+// While the key and tag are set but the first answer from the game hasn't come yet, the card says so plainly
+// instead of showing made-up numbers.
+function heroLoading() {
+  const st = statusInfo();
+  return !S.demo && !live() && S.server && S.server.settings.keySet && S.server.settings.tag && st.state === 'loading';
+}
 function heroHtml() {
+  if (heroLoading()) return '<div class="card hero loading" data-g="ranked" id="heroLoad"><div class="spin"></div><div><div class="nm">' + t('hero_load') + '</div>' +
+    '<div class="muted">' + t('hero_load_sub') + '</div></div></div>';
   const d = previewData(), info = BOR.computeInfo(d, S.lang), p = d.player, st = d.stats || {};
   const loc = S.lang === 'en' ? 'en-US' : 'uk-UA';
   const since = st.since ? new Date(st.since).toLocaleDateString(loc, { day: 'numeric', month: 'short' }) : '';
-  const ava = p.icon && p.icon.id ? '<img src="' + BOR.CDN + 'profile-icons/regular/' + Number(p.icon.id) + '.png" onerror="this.remove()">' : '';
+  const ava = '<span class="letter">' + esc(Array.from(String(p.name || '?'))[0] || '?') + '</span>' +
+    (!d.demo && p.icon && p.icon.id ? '<img alt="" src="' + BOR.CDN + 'profile-icons/regular/' + Number(p.icon.id) + '.png" onerror="this.remove()">' : '');
   const today = st.today || {}, total = st.total || {}, stream = st.stream || {};
   const stat = (v, l, c) => '<div class="stat"><b' + (c ? ' style="color:' + c + '"' : '') + '>' + esc(v) + '</b><span>' + esc(l) + '</span></div>';
-  return '<div class="card hero" data-g="ranked"><div class="grow"><div class="me"><div class="ava">' + ava + '</div><div><div class="nm">' + esc(p.name) +
+  const elo = info.raw.eloChange > 0 ? 'var(--green)' : info.raw.eloChange < 0 ? 'var(--red)' : '';
+  return '<div class="card hero" data-g="ranked"><div class="me grow"><div class="ava"><div class="pic">' + ava + '</div></div><div><div class="nm">' + esc(p.name) +
     (d.demo ? ' <span class="tag" style="vertical-align:middle">' + t('demo_badge') + '</span>' : '') + '</div>' +
     '<div class="muted">' + esc(info.tokens.rank) + ' · ' + esc(info.tokens.elo) + ' ' + t('s_elo') + ' · ' + t('trophies') + ' ' + esc(info.tokens.trophies) + '</div></div></div>' +
-    '<div class="stats">' + stat(info.tokens.eloChange, t('s_elo') + ' ' + t('s_change'), info.raw.eloChange > 0 ? 'var(--green)' : info.raw.eloChange < 0 ? 'var(--red)' : '') +
-    stat(String(stream.games || 0), t('s_games')) + stat((stream.wins || 0) + ' / ' + (stream.losses || 0), t('s_wl')) +
+    '<div class="stats">' + stat(info.tokens.eloChange, t('s_elo') + ' ' + t('s_change'), elo) + stat((stream.wins || 0) + ' / ' + (stream.losses || 0), t('s_wl')) + stat(String(stream.games || 0), t('s_games')) + '</div>' +
+    '<button class="btn" id="newStream" title="' + esc(t('newstream_hint')) + '">' + IC('refresh') + t('newstream') + '</button>' +
+    '<details class="allstats" id="allStats"' + (S.moreStats ? ' open' : '') + '><summary>' + t('all_stats') + '</summary><div class="stats">' +
     stat(String(today.games || 0), t('s_today')) + stat(fmtDur(today.seconds), t('s_time')) +
-    stat(String(total.games || 0), t('s_total', { d: since })) + stat(fmtDur(total.seconds), t('s_ttime', { d: since })) + '</div>' +
-    (st.missed ? '<p class="hint" style="color:var(--amber, #ffb21f);margin-top:8px">' + esc(t('missed')) + '</p>' : '') + '</div>' +
-    '<div class="acts"><button class="btn violet" id="newStream" title="' + esc(t('newstream_hint')) + '">' + IC('refresh') + t('newstream') + '</button></div></div>';
+    stat(String(total.games || 0), t('s_total', { d: since })) + stat(fmtDur(total.seconds), t('s_ttime', { d: since })) + '</div></details>' +
+    (st.missed ? '<p class="hint" style="flex-basis:100%;color:#ffb21f;margin:0">' + esc(t('missed')) + '</p>' : '') + '</div>';
 }
 function welcomeHtml() {
   return '<div class="card" data-g="mine" style="margin-bottom:24px">' +
@@ -482,18 +531,42 @@ function welcomeHtml() {
 }
 function builtinCard(p) {
   const sz = BOR.outSize(p.layout);
-  return '<div class="ocard bcard" data-p="' + esc(p.key) + '"><div class="thumb checker" data-open title="' + t('use_tpl') + '"></div><div class="info">' +
-    '<div class="title"><b title="' + esc(p.name) + '">' + esc(p.name) + '</b><span class="tag">' + sz.w + '×' + sz.h + '</span></div><div class="acts2">' +
-    '<button class="btn primary small main" data-use>' + IC('plus') + t('use_tpl') + '</button></div></div></div>';
+  return '<div class="ocard bcard" data-p="' + esc(p.key) + '"><div class="thumb checker" data-open title="' + t('use_now') + '"></div><div class="info">' +
+    '<div class="title"><b title="' + esc(p.name) + '">' + esc(p.name) + '</b><span class="tag">' + sz.w + '×' + sz.h + '</span></div><div class="hint bdesc">' + esc(p.desc) + '</div><div class="acts2">' +
+    '<button class="btn primary small main" data-use>' + IC('link') + t('use_now') + '</button><button class="btn small" data-mod>' + IC('edit') + t('edit') + '</button></div></div></div>';
+}
+// Makes a new overlay from a ready one. "edit" opens the workshop; otherwise its OBS link is copied right away.
+async function addFrom(src, edit) {
+  const o = clone(src.layout);
+  o.id = uid(); o.name = freeName(String(src.name).slice(0, 60)); o.template = false; delete o.archived;
+  if (src.preset) { o.group = src.group; o.preset = src.preset; } else o.group = '';
+  o.lang = o.lang || S.lang; if (o.demoInObs == null) o.demoInObs = false;
+  await putNow(o); S.overlays.push(o);
+  if (edit) return openInWorkshop(o.id);
+  go('home');
+  const card = $('.ocard[data-id="' + o.id + '"]');
+  if (card) { card.scrollIntoView({ block: 'center' }); card.classList.add('fresh'); }
+  copyText(obsLink(o), t('added_copied'));
+}
+// How big the overlay is on the stream. The picture stays sharp at any of these.
+const SCALES = [0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4];
+function scaleSelect(o) {
+  const cur = BOR.outScale(o), list = SCALES.indexOf(cur) < 0 ? SCALES.concat(cur).sort((x, y) => x - y) : SCALES;
+  return '<select class="szsel" data-scale title="' + esc(t('size_obs')) + '">' + list.map(k => {
+    const s = BOR.outSize(Object.assign({}, o, { scale: k }));
+    return '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + k + '× · ' + s.w + '×' + s.h + '</option>';
+  }).join('') + '</select>';
 }
 function overlayCard(o, kind) {
   const sz = BOR.outSize(o);
-  const main = kind === 'tpl' ? '<button class="btn primary small main" data-act="use">' + IC('plus') + t('use_tpl') + '</button>'
-    : kind === 'arch' ? '<button class="btn small main" data-act="restore">' + IC('refresh') + t('restore') + '</button><button class="btn small" data-act="copy" title="' + t('copy_obs_t') + '">' + IC('link') + t('copy_obs') + '</button>'
-      : '<button class="btn primary small main" data-act="edit">' + IC('edit') + t('edit') + '</button><button class="btn small" data-act="copy" title="' + t('copy_obs_t') + '">' + IC('link') + t('copy_obs') + '</button>';
+  const btn = (act, cls, ic, label, title) => '<button class="btn small ' + cls + '" data-act="' + act + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + IC(ic) + label + '</button>';
+  const more = '<button class="btn small icon" data-act="more" title="' + t('more') + '">' + IC('more') + '</button>';
+  const acts = kind === 'tpl' ? btn('use', 'primary main', 'plus', t('use_tpl')) + more
+    : kind === 'arch' ? btn('restore', 'main', 'refresh', t('restore')) + btn('copy', '', 'link', t('copy_obs'), t('copy_obs_t')) + more
+      : btn('copy', 'primary wide', 'link', t('copy_obs'), t('copy_obs_t')) + btn('edit', 'main', 'edit', t('edit')) + btn('share', 'main', 'upload', t('share')) + more;
+  const size = kind ? '<span class="tag" title="' + esc(t('in_obs', { w: sz.w, h: sz.h })) + '">' + sz.w + '×' + sz.h + '</span>' : scaleSelect(o);
   return '<div class="ocard" data-id="' + esc(o.id) + '"><div class="thumb checker" data-open title="' + t(kind === 'tpl' ? 'use_tpl' : kind === 'arch' ? 'restore' : 'edit') + '"></div><div class="info">' +
-    '<div class="title"><b title="' + esc(o.name) + '">' + esc(o.name) + '</b><span class="tag" title="' + esc(t('in_obs', { w: sz.w, h: sz.h })) + '">' + sz.w + '×' + sz.h + '</span></div><div class="acts2">' + main +
-    '<button class="btn small icon" data-act="more" title="' + t('more') + '">' + IC('more') + '</button></div></div></div>';
+    '<div class="title"><b title="' + esc(o.name) + '">' + esc(o.name) + '</b>' + size + '</div><div class="acts2">' + acts + '</div></div></div>';
 }
 // The "⋯" menu on a card: the rarer actions, with words, so the card itself stays clean.
 function closeMenus(ev) {
@@ -505,7 +578,7 @@ function cardMenu(btn, o) {
   closeMenus();
   if (open) return;
   const items = o.template || o.archived ? [['export', 'download', 'export'], ['del', 'trash', 'del']]
-    : [['dup', 'copy', 'dup'], ['tpl', 'star', 'as_tpl']].concat(presetOf(o) ? [['reset', 'refresh', 'reset_tpl']] : [], [['pub', 'upload', 'publish'], ['export', 'download', 'export'], ['arch', 'archive', 'to_arch'], ['del', 'trash', 'del']]);
+    : [['dup', 'copy', 'dup'], ['tpl', 'star', 'as_tpl']].concat(presetOf(o) ? [['reset', 'refresh', 'reset_tpl']] : [], [['arch', 'archive', 'to_arch'], ['del', 'trash', 'del']]);
   const m = document.createElement('div');
   m.className = 'menu';
   m.innerHTML = items.map(([a, i, k]) => '<button data-m="' + a + '" class="' + (a === 'del' ? 'red' : '') + '">' + IC(i) + t(k) + '</button>').join('');
@@ -517,7 +590,8 @@ function renderHome() {
   const main = $('#main');
   const keep = main.querySelector('.page') ? main.querySelector('.page').scrollTop : 0;
   const noKey = S.server && !S.server.settings.keySet;
-  const list = overlays().filter(o => !o.archived), arch = overlays().filter(o => o.archived), tpls = templates();
+  // newest first: what you added last is at the top
+  const list = overlays().filter(o => !o.archived).reverse(), arch = overlays().filter(o => o.archived).reverse(), tpls = templates().reverse();
   const ownTile = '<div class="newcard" id="newCard" title="' + t('create_own_sub') + '"><div class="plus">' + IC('plus') + '</div><b>' + t('create_own') + '</b><span class="hint">' + t('create_own_sub') + '</span></div>';
   main.innerHTML = '<div class="page"><div class="page-inner">' + (noKey ? welcomeHtml() : '') + heroHtml() +
     '<div class="phead"><h1 class="grow">' + t('home_title') + '</h1><button class="btn" id="importBtn" title="' + t('import_t') + '">' + IC('upload') + t('import') + '</button></div>' +
@@ -531,17 +605,28 @@ function renderHome() {
   drawThumbs();
   $('#newCard').onclick = createBlank;
   $('#importBtn').onclick = importFile;
-  $('#newStream').onclick = async () => { await api('POST', '/api/session/reset'); await loadData(); toast(t('newstream_ok')); renderHome(); };
+  if ($('#newStream')) $('#newStream').onclick = async () => { await api('POST', '/api/session/reset'); await loadData(); toast(t('newstream_ok')); renderHome(); };
   if ($('#toSet')) $('#toSet').onclick = () => go('set');
+  if ($('#allStats')) $('#allStats').ontoggle = ev => { S.moreStats = ev.target.open; };
   if ($('#arch')) $('#arch').ontoggle = ev => { S.archOpen = ev.target.open; if (S.archOpen) drawThumbs(); };
   $$('.bcard', main).forEach(card => {
-    const use = () => newOverlayDialog('p:' + card.dataset.p);
-    card.querySelector('[data-open]').onclick = use; card.querySelector('[data-use]').onclick = use;
+    const p = builtins().find(x => x.key === card.dataset.p);
+    const add = edit => addFrom({ name: p.name, layout: p.layout, group: p.group, preset: p.key }, edit);
+    card.querySelector('[data-open]').onclick = card.querySelector('[data-use]').onclick = () => add(false);
+    card.querySelector('[data-mod]').onclick = () => add(true);
   });
   $$('.ocard:not(.bcard)', main).forEach(card => {
     const o = byId(card.dataset.id);
     card.querySelector('[data-open]').onclick = () => o.template ? newOverlayDialog('t:' + o.id) : o.archived ? cardAction('restore', o) : openInWorkshop(o.id);
     card.querySelectorAll('[data-act]').forEach(b => b.onclick = () => b.dataset.act === 'more' ? cardMenu(b, o) : cardAction(b.dataset.act, o));
+    const sel = card.querySelector('[data-scale]');
+    if (sel) sel.onchange = async () => {
+      const k = +sel.value;
+      if (k === 1) delete o.scale; else o.scale = k;
+      await putNow(o);
+      const s = BOR.outSize(o);
+      toast(t('size_set', { w: s.w, h: s.h }));
+    };
   });
 }
 // "+ Create your own overlay": an empty canvas, straight into the workshop.
@@ -569,7 +654,7 @@ async function cardAction(act, o) {
   if (act === 'copy') return copyText(obsLink(o), t('copied_obs'));
   if (act === 'use') return newOverlayDialog('t:' + o.id);
   if (act === 'export') return exportFile(o);
-  if (act === 'pub') { if (!galOn()) return toast(ct('gal_off')); return publishDialog(o); }
+  if (act === 'share') return shareDialog(o);
   if (act === 'arch' || act === 'restore') {
     if (act === 'arch') o.archived = true; else delete o.archived;
     await putNow(o);
@@ -609,33 +694,27 @@ async function cardAction(act, o) {
 async function openInWorkshop(id) { S.cur = id; S.sel = null; S.undo = []; S.redo = []; S.fitZoom = true; go('ws'); }
 
 function newOverlayDialog(first) {
-  const built = PRESETS(S.lang).map(p => ({ key: 'p:' + p.key, name: p.name, desc: p.desc, layout: p.layout, group: p.group, preset: p.key }));
-  const mine = templates().map(o => ({ key: 't:' + o.id, name: o.name, desc: o.w + '×' + o.h, layout: o }));
-  let pick = first && (built.concat(templates().map(o => ({ key: 't:' + o.id })))).some(p => p.key === first) ? first : built[0].key;
-  const card = p => '<div class="preset' + (p.key === pick ? ' on' : '') + '" data-k="' + esc(p.key) + '"><div class="thumb checker"></div><div class="pi"><b>' + esc(p.name) + '</b><span>' + esc(p.desc) + '</span></div></div>';
-  modal('<h2>' + t('pick_preset') + '</h2><p class="sub">' + t('pick_sub') + '</p><div class="presets">' + built.map(card).join('') + '</div>' +
-    (mine.length ? '<div class="pgroup">' + t('mine') + '</div><div class="presets">' + mine.map(card).join('') + '</div>' : '') +
-    '<div class="row"><div class="field grow" style="margin:0"><label>' + t('name') + '</label><input class="input" id="nm" maxlength="60"></div>' +
-    '<button class="btn" data-x style="align-self:flex-end">' + t('cancel') + '</button><button class="btn primary" data-y style="align-self:flex-end">' + t('create') + '</button></div>',
+  if (first && first.startsWith('t:')) {
+    const o = byId(first.slice(2));
+    if (o) return addFrom({ name: o.name, layout: o }, true);
+  }
+  const all = PRESETS(S.lang).filter(p => p.group).map(p => ({ key: 'p:' + p.key, name: p.name, desc: p.desc, layout: p.layout, group: p.group, preset: p.key }))
+    .concat(templates().map(o => ({ key: 't:' + o.id, name: o.name, desc: o.w + '×' + o.h, layout: o })));
+  const card = p => '<div class="preset" data-k="' + esc(p.key) + '"><div class="thumb checker"></div><div class="pi"><b>' + esc(p.name) + '</b><span>' + esc(p.desc) + '</span>' +
+    '<div class="row"><button class="btn primary small grow" data-use>' + t('use_now') + '</button><button class="btn small" data-mod>' + t('edit') + '</button></div></div></div>';
+  modal('<h2>' + t('new_overlay') + '</h2><p class="sub">' + t('new_sub') + '</p>' +
+    '<div class="row" style="margin-bottom:16px"><button class="btn" data-blank>' + IC('plus') + t('create_own') + '</button><span class="grow"></span><button class="btn" data-x>' + t('cancel') + '</button></div>' +
+    '<div class="presets">' + all.map(card).join('') + '</div>',
     (m, close) => {
-      const all = built.concat(mine), d = previewData();
-      const sync = () => { const p = all.find(x => x.key === pick); $('#nm', m).value = p.name; };
+      const d = previewData();
       $$('.preset', m).forEach(el => {
         const p = all.find(x => x.key === el.dataset.k);
         requestAnimationFrame(() => thumb(el.querySelector('.thumb'), p.layout, d));
-        el.onclick = () => { pick = p.key; $$('.preset', m).forEach(x => x.classList.toggle('on', x === el)); sync(); };
-        el.ondblclick = () => $('[data-y]', m).click();
+        el.querySelector('[data-use]').onclick = el.querySelector('.thumb').onclick = () => { close(); addFrom(p, false); };
+        el.querySelector('[data-mod]').onclick = () => { close(); addFrom(p, true); };
       });
-      sync();
       $('[data-x]', m).onclick = close;
-      $('[data-y]', m).onclick = async () => {
-        const p = all.find(x => x.key === pick);
-        const o = clone(p.layout);
-        o.id = uid(); o.name = freeName(($('#nm', m).value || p.name).trim().slice(0, 60)); o.template = false; delete o.archived;
-        if (p.preset) { o.group = p.group; o.preset = p.preset; } else if (!p.key.startsWith('t:')) o.group = '';
-        o.lang = o.lang || S.lang; if (o.demoInObs == null) o.demoInObs = false;
-        await putNow(o); S.overlays.push(o); close(); openInWorkshop(o.id);
-      };
+      $('[data-blank]', m).onclick = () => { close(); createBlank(); };
     });
 }
 
@@ -649,9 +728,20 @@ function exportFile(o) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
+// Layouts from files and from other players are not trusted: element numbers must really be numbers,
+// because the workshop puts them into its HTML.
+const EL_NUMS = ['x', 'y', 'w', 'h', 'rot', 'opacity', 'bright', 'sat', 'hue', 'blur', 'delay', 'fxSize'];
 function validLayout(o) {
-  return o && typeof o === 'object' && Array.isArray(o.els) && o.w > 0 && o.h > 0 && o.w <= 4000 && o.h <= 4000 &&
-    o.els.every(e => e && typeof e === 'object' && BOR.types[e.type] && typeof e.id === 'string');
+  const ok = o && typeof o === 'object' && Array.isArray(o.els) && o.w > 0 && o.h > 0 && o.w <= 4000 && o.h <= 4000 &&
+    o.els.every(e => e && typeof e === 'object' && Object.prototype.hasOwnProperty.call(BOR.types, e.type) && typeof e.id === 'string');
+  if (!ok) return false;
+  o.w = Number(o.w); o.h = Number(o.h);
+  o.els.forEach(e => EL_NUMS.forEach(k => {
+    if (e[k] == null) return;
+    const v = Number(e[k]);
+    if (isFinite(v)) e[k] = v; else delete e[k];
+  }));
+  return true;
 }
 function importFile() {
   const inp = document.createElement('input');
@@ -798,7 +888,8 @@ function resetProfileDialog() {
 const DEFAULTS = {
   panel: () => ({ w: 320, h: 180, p: { style: 'game', color: 'rank', color2: 'rank2', radius: 24, border: 4, stripes: true, glow: true, shadow: true } }),
   text: () => ({ w: 260, h: 50, p: { text: '{rank}', font: 'Lilita One', size: 32, color: '#ffffff', align: 'left', outline: 1.4, shadow: true, fit: true } }),
-  chip: () => ({ w: 150, h: 28, p: { text: '{eloChange} ELO', tone: 'change', hideZero: false, font: 'Rubik', weight: 800, size: 15, color: '#ffffff', outline: 1.2, radius: 8 } }),
+  record: () => ({ w: 300, h: 36, p: { mode: 'ranked', style: 'auto', size: 22 } }),
+  chip: () => ({ w: 150, h: 30, p: { text: '{eloChange} ELO', tone: 'change', hideZero: false, font: 'Rubik', weight: 800, size: 15, color: '#ffffff', outline: 1.2, radius: 8 } }),
   rankIcon: () => ({ w: 100, h: 100, loop: 'bob', p: { which: 'current', glow: true } }),
   icon: () => ({ w: 90, h: 90, loop: 'bob', p: { icon: 'trophy', color: '#ffe14d', glow: true } }),
   bar: () => ({ w: 320, h: 30, p: { source: 'rank', text: S.lang === 'en' ? '{toNext} to {nextRank}' : 'ще {toNext} до {nextRank}', font: 'Lilita One', size: 17, outline: 1.4, shadow: true, color: 'rank', color2: 'rank2', sweep: true, goal: 6000, goalFrom: 0, goalOf: 'elo', goalText: S.lang === 'en' ? '{goalLeft} to go' : 'ще {goalLeft}' } }),
@@ -858,25 +949,33 @@ function renderWorkshop() {
     $('#nw').onclick = () => newOverlayDialog();
     return;
   }
-  main.innerHTML = '<div class="ws">' +
-    '<div class="side"><div class="seg full" id="addTabs"><button data-at="el" class="' + (S.addTab !== 'bl' ? 'on' : '') + '">' + t('tab_el') + '</button><button data-at="bl" class="' + (S.addTab === 'bl' ? 'on' : '') + '">' + t('tab_bl') + '</button></div>' +
-    '<div class="addbox" id="addbox"></div><h3>' + t('layers') + '</h3><div class="layers" id="layers"></div></div>' +
-    '<div class="center"><div class="toolbar">' +
-    '<select class="input" id="ovSel" style="max-width:190px">' + list.map(x => '<option value="' + esc(x.id) + '"' + (x.id === o.id ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select>' +
-    '<button class="btn small icon" id="newOv" title="' + t('new_overlay') + '">' + IC('plus') + '</button><div class="sep"></div>' +
-    '<button class="btn small icon ghost" id="undo" title="' + t('undo') + '">' + IC('undo') + '</button><button class="btn small icon ghost" id="redo" title="' + t('redo') + '">' + IC('redo') + '</button><div class="sep"></div>' +
-    '<button class="btn small icon ghost" id="zOut">' + IC('minus') + '</button><span id="zLbl" class="saved" style="min-width:40px;text-align:center"></span><button class="btn small icon ghost" id="zIn">' + IC('plus') + '</button>' +
-    '<button class="btn small icon ghost" id="zFit" title="' + t('zoom_fit') + '">' + IC('fit') + '</button><div class="sep"></div>' +
-    '<select class="input" id="bgSel" title="' + t('bg') + '">' + ['checker', 'dark', 'light', 'green', 'game'].map(b => '<option value="' + b + '"' + (S.bg === b ? ' selected' : '') + '>' + t('bg') + ': ' + t('bg_' + b) + '</option>').join('') + '</select>' +
-    '<button class="btn small icon' + (S.snap ? '' : ' ghost') + '" id="snapBtn" title="' + t('snap') + '">' + IC('magnet') + '</button>' +
-    '<div class="seg"><button data-demo="0" class="' + (!S.demo ? 'on' : '') + '">' + t('live') + '</button><button data-demo="1" class="' + (S.demo ? 'on' : '') + '">' + t('demo') + '</button></div>' +
-    '<span class="grow"></span><span class="saved" id="saved"></span><button class="btn small primary" id="copyLink" title="' + t('copy_obs_t') + '">' + IC('link') + t('copy_obs') + '</button></div>' +
-    '<div class="viewport" id="vp"><div class="pad" id="pad"><div class="canvas" id="canvas"><div class="scaler" id="scaler"></div></div></div></div></div>' +
+  const zb = (id, ic, title) => '<button class="btn small icon ghost" id="' + id + '" title="' + esc(title || '') + '">' + IC(ic) + '</button>';
+  main.innerHTML = '<div class="wsbar"><button class="btn" id="back">← ' + t('back_home') + '</button>' +
+    '<input class="input wsname" id="wsName" maxlength="60" value="' + esc(o.name) + '" title="' + t('ov_name') + '">' +
+    '<button class="btn small ghost" id="undo" title="' + t('undo') + '">' + IC('undo') + t('undo_s') + '</button><button class="btn small ghost" id="redo" title="' + t('redo') + '">' + IC('redo') + t('redo_s') + '</button>' +
+    '<span class="grow"></span><span class="saved" id="saved"></span>' +
+    '<button class="btn" id="shareBtn">' + IC('upload') + t('share') + '</button><button class="btn primary" id="copyLink" title="' + t('copy_obs_t') + '">' + IC('link') + t('copy_obs') + '</button></div>' +
+    '<div class="ws"><div class="side"><div class="seg full big" id="wsTabs"><button data-wt="add">' + IC('plus') + t('ws_tab_add') + '</button><button data-wt="list">' + t('ws_tab_list') + ' <span id="cnt"></span></button></div>' +
+    '<div class="pane" id="paneAdd"><div class="seg full" id="addTabs"><button data-at="el" class="' + (S.addTab !== 'bl' ? 'on' : '') + '">' + t('tab_el') + '</button><button data-at="bl" class="' + (S.addTab === 'bl' ? 'on' : '') + '">' + t('tab_bl') + '</button></div><div class="addbox" id="addbox"></div></div>' +
+    '<div class="pane" id="paneList"><p class="hint" style="margin:4px 12px 10px">' + t('list_hint') + '</p><div class="layers" id="layers"></div></div></div>' +
+    '<div class="center"><div class="viewport" id="vp"><div class="pad" id="pad"><div class="canvas" id="canvas"><div class="scaler" id="scaler"></div></div></div></div>' +
+    '<div class="botbar">' + zb('zOut', 'minus') + '<span id="zLbl" class="saved" style="min-width:40px;text-align:center"></span>' + zb('zIn', 'plus') + zb('zFit', 'fit', t('zoom_fit')) +
+    '<span class="sep"></span><select class="input" id="bgSel" title="' + t('bg') + '">' + ['checker', 'dark', 'light', 'green', 'game'].map(b => '<option value="' + b + '"' + (S.bg === b ? ' selected' : '') + '>' + t('bg') + ': ' + t('bg_' + b) + '</option>').join('') + '</select>' +
+    '<button class="btn small' + (S.snap ? '' : ' ghost') + '" id="snapBtn">' + IC('magnet') + t('snap') + '</button><span class="grow"></span>' +
+    '<div class="seg"><button data-demo="0" class="' + (!S.demo ? 'on' : '') + '">' + t('num_mine') + '</button><button data-demo="1" class="' + (S.demo ? 'on' : '') + '">' + t('num_demo') + '</button></div></div></div>' +
     '<div class="side right"><h3 id="propsTitle">' + t('props') + '</h3><div class="props" id="props"></div></div></div>';
 
+  const wsTab = v => {
+    S.wsTab = v;
+    $$('[data-wt]').forEach(x => x.classList.toggle('on', x.dataset.wt === v));
+    $('#paneAdd').hidden = v !== 'add'; $('#paneList').hidden = v !== 'list';
+  };
+  $$('[data-wt]').forEach(b => b.onclick = () => wsTab(b.dataset.wt));
+  wsTab(S.wsTab);
   $$('[data-at]').forEach(b => b.onclick = () => { S.addTab = b.dataset.at; $$('[data-at]').forEach(x => x.classList.toggle('on', x === b)); renderAddBox(); });
-  $('#ovSel').onchange = e => { flush(); openInWorkshop(e.target.value); };
-  $('#newOv').onclick = () => newOverlayDialog();
+  $('#back').onclick = () => { flush(); go('home'); };
+  $('#wsName').oninput = ev => change(() => { o.name = ev.target.value.slice(0, 60); }, 'oname');
+  $('#shareBtn').onclick = async () => { await flush(); shareDialog(cur()); };
   $('#undo').onclick = undo; $('#redo').onclick = redo;
   $('#zIn').onclick = () => setZoom(S.zoom * 1.2); $('#zOut').onclick = () => setZoom(S.zoom / 1.2);
   $('#zFit').onclick = () => { S.fitZoom = true; layoutCanvas(); };
@@ -888,19 +987,21 @@ function renderWorkshop() {
   setupCanvasMouse();
   renderAddBox(); layoutCanvas(); renderLayers(); renderProps(); undoButtons(); savedLabel();
 }
-function syncToolbar() { const s = $('#ovSel'), o = cur(); if (s && o && s.selectedOptions[0]) s.selectedOptions[0].textContent = o.name; }
+function syncToolbar() { const n = $('#wsName'), o = cur(); if (n && o && document.activeElement !== n) n.value = o.name; }
 
 // The "Add" box: single elements, or ready blocks and other overlays to mix in.
 function renderAddBox() {
   const box = $('#addbox'); if (!box) return;
+  const item = (attr, val, ic, name, desc) => '<button ' + attr + '="' + esc(val) + '"><span class="ic">' + IC(ic) + '</span><span><b>' + esc(name) + '</b>' + (desc ? '<small>' + esc(desc) + '</small>' : '') + '</span></button>';
   if (S.addTab === 'bl') {
-    box.innerHTML = '<p class="hint" style="margin:4px 2px 8px">' + t('bl_hint') + '</p><div class="blocks">' +
-      BLOCKS(S.lang).map(b => '<button data-bl="' + esc(b.key) + '"><span class="ic">' + IC(b.els.length > 1 ? 'blocks' : b.els[0].type) + '</span>' + esc(b.name) + '</button>').join('') +
-      '<button class="from" id="fromOv"><span class="ic">' + IC('copy') + '</span>' + t('from_ov') + '</button></div>';
+    box.innerHTML = '<p class="hint">' + t('bl_hint') + '</p><div class="addlist">' +
+      BLOCKS(S.lang).map(b => item('data-bl', b.key, b.els.length > 1 ? 'blocks' : b.els[0].type, b.name)).join('') +
+      '<button id="fromOv"><span class="ic">' + IC('copy') + '</span><span><b>' + t('from_ov') + '</b></span></button></div>';
     $$('[data-bl]', box).forEach(b => b.onclick = () => { const bl = BLOCKS(cur().lang || S.lang).find(x => x.key === b.dataset.bl); if (bl) insertEls(bl.els, bl.w, bl.h, bl.name); });
     $('#fromOv', box).onclick = fromOverlayDialog;
   } else {
-    box.innerHTML = '<div class="palette">' + TYPE_ORDER.map(k => '<button data-add="' + k + '" title="' + t('add') + ': ' + t('t_' + k) + '"><span class="ic">' + IC(k) + '</span>' + t('t_' + k) + '</button>').join('') + '</div>';
+    box.innerHTML = '<p class="hint">' + t('add_hint2') + '</p>' + CATS.map(([c, types]) => '<div class="cat">' + t(c) + '</div><div class="addlist">' +
+      types.map(k => item('data-add', k, k, t('t_' + k), t('d_' + k))).join('') + '</div>').join('');
     $$('[data-add]', box).forEach(b => b.onclick = () => addElement(b.dataset.add));
   }
 }
@@ -943,6 +1044,8 @@ function selBox(b, cls, handles, label) {
 function drawSel() {
   const cv = $('#canvas'); if (!cv) return;
   $$('.sel', cv).forEach(x => x.remove());
+  const o = cur();
+  $$('.bo-el', cv).forEach(n => { const e = o.els.find(x => x.id === n.dataset.id); n.classList.toggle('offstage', !!(e && e.type === 'rankup' && S.sel !== e.id)); });
   const els = selEls().filter(e => !e.hidden); if (!els.length) return;
   const g = isG(S.sel), b = bboxOf(els), locked = els.every(e => e.locked);
   const one = !g && els[0];
@@ -1150,6 +1253,7 @@ function ungroup(g) {
 function renderLayers() {
   const box = $('#layers'), o = cur(); if (!box || !o) return;
   const rows = o.els.slice().reverse(), gSel = isG(S.sel) ? S.sel.slice(2) : null;
+  if ($('#cnt')) $('#cnt').textContent = o.els.length;
   box.innerHTML = rows.map(e => '<div class="layer' + (e.id === S.sel || (gSel && e.grp === gSel) ? ' on' : '') + (e.grp ? ' ingrp' : '') + '" draggable="true" data-id="' + esc(e.id) + '" title="' + t('rename') + '">' +
     '<span class="lic">' + IC(e.type) + '</span><span class="ln">' + esc(e.name || t('t_' + e.type)) + '</span>' +
     (e.grp ? '<button class="lb" data-a="grp" title="' + esc(t('sel_grp') + (e.gname ? ': ' + e.gname : '')) + '">' + IC('group') + '</button>' : '') +
@@ -1212,82 +1316,91 @@ const fld = {
     '<input type="color" value="' + toHex(v) + '">' + SWATCHES.map(s => '<span class="sw8' + (v === s ? ' on' : '') + '" style="background:' + s + '" data-cv="' + s + '"></span>').join('') +
     '<input class="input mono" data-ctext style="width:100%;margin-top:2px;padding:4px 7px;font-size:12px" value="' + esc(v || '') + '"></div>',
   font: (k, v) => '<select class="input" data-k="' + k + '">' + BOR.FONTS.map(f => '<option value="' + esc(f.id) + '" style="font-family:' + esc(f.css) + '"' + (f.id === v ? ' selected' : '') + '>' + esc(f.id) + '</option>').join('') + '</select>',
-  tpl: (k, v, extra) => '<textarea class="input" rows="2" data-k="' + k + '" style="resize:vertical">' + esc(v) + '</textarea><div class="tokens">' +
-    BOR.TOKENS.concat(extra || []).map(tk => '<button data-tok="' + tk[0] + '" data-for="' + k + '" title="' + esc(S.lang === 'en' ? tk[2] : tk[1]) + '">' + esc(S.lang === 'en' ? tk[2] : tk[1]) + '</button>').join('') + '</div>'
+  tpl: (k, v, extra) => '<textarea class="input" rows="2" data-k="' + k + '" style="resize:vertical">' + esc(v) + '</textarea>' + more('tok', t('ins_data'), '<div class="tokens">' +
+    BOR.TOKENS.concat(extra || []).map(tk => '<button data-tok="' + tk[0] + '" data-for="' + k + '" title="' + esc(S.lang === 'en' ? tk[2] : tk[1]) + '">' + esc(S.lang === 'en' ? tk[2] : tk[1]) + '</button>').join('') + '</div>')
 };
 function textFields(p, opt) {
   opt = opt || {};
   const ck = opt.colorKey || 'color', c2k = opt.color2Key || 'color2';
-  return F(t('font'), fld.font('font', p.font || 'Lilita One')) +
+  const basic = F(t('font'), fld.font('font', p.font || 'Lilita One')) +
     F(t('size'), fld.range('size', p.size || 24, 6, 160, 1, 'px')) +
-    F(t('weight'), fld.select('weight', p.weight || '', [['', 'Auto'], [400, '400'], [600, '600'], [700, '700'], [800, '800'], [900, '900']])) +
     F(opt.colorLabel || t('color'), fld.color(ck, p[ck] || '#ffffff', true)) +
+    (opt.noAlign ? '' : F(t('align'), fld.seg('align', p.align || 'left', [['left', '⇤'], ['center', '↔'], ['right', '⇥']])));
+  const extra = (opt.extra || '') +
+    F(t('weight'), fld.select('weight', p.weight || '', [['', 'Auto'], [400, '400'], [600, '600'], [700, '700'], [800, '800'], [900, '900']])) +
     fld.bool('gradient', p.gradient, t('gradient')) + (p.gradient ? F(t('color2'), fld.color(c2k, p[c2k] || '#ffcf3a', true)) : '') +
-    (opt.noAlign ? '' : F(t('align'), fld.seg('align', p.align || 'left', [['left', '⇤'], ['center', '↔'], ['right', '⇥']]))) +
     F(t('outline'), fld.range('outline', p.outline || 0, 0, 8, 0.2, 'px')) + (p.outline > 0 ? F(t('outline_c'), fld.color('outlineColor', p.outlineColor || '#000000', true)) : '') +
     F(t('spacing'), fld.range('spacing', p.spacing || 0, -3, 20, 0.5, 'px')) +
     fld.bool('shadow', p.shadow, t('shadow')) + fld.bool('glow', p.glow, t('glow')) + (p.glow && !p.shadow ? F(t('glow_c'), fld.color('glowColor', p.glowColor || 'rank', true)) : '') +
     fld.bool('upper', p.upper, t('upper')) + fld.bool('italic', p.italic, t('italic'));
+  return basic + more('txt', t('more_text'), extra);
 }
 function typeFields(e) {
   const p = e.p || {};
   switch (e.type) {
     case 'panel': return F(t('style'), fld.seg('style', p.style || 'game', [['game', t('st_game')], ['glass', t('st_glass')], ['solid', t('st_solid')], ['outline', t('st_outline')]]), true) +
-      F(t('color'), fld.color('color', p.color || 'rank', true)) + (p.style !== 'outline' && p.style !== 'glass' ? F(t('color2'), fld.color('color2', p.color2 || 'rank2', true)) : '') +
-      (!p.style || p.style === 'game' ? F(t('inner'), fld.color('fill', p.fill || '#1c2140')) + F(t('inner2'), fld.color('fill2', p.fill2 || '#0d1024')) : '') +
-      F(t('radius'), fld.range('radius', p.radius == null ? 24 : p.radius, 0, 120, 1, 'px')) + F(t('border'), fld.range('border', p.border == null ? 4 : p.border, 0, 30, 1, 'px')) +
-      (p.style === 'glass' ? F(t('glass_op'), fld.range('opacity', p.opacity == null ? 0.62 : p.opacity, 0, 1, 0.02)) : '') +
-      fld.bool('stripes', p.stripes !== false, t('stripes')) + fld.bool('glow', p.glow !== false, t('glow')) + fld.bool('shadow', p.shadow !== false, t('shadow'));
-    case 'text': return F(t('content'), fld.tpl('text', p.text || ''), true) + rankIcField(p) + fld.bool('fit', p.fit !== false, t('fit')) + '<div class="gt" style="margin-top:8px">' + t('g_text') + '</div>' + textFields(p);
+      F(t('color'), fld.color('color', p.color || 'rank', true)) + F(t('radius'), fld.range('radius', p.radius == null ? 24 : p.radius, 0, 120, 1, 'px')) +
+      more('look', t('more_look'), (p.style !== 'outline' && p.style !== 'glass' ? F(t('color2'), fld.color('color2', p.color2 || 'rank2', true)) : '') +
+        (!p.style || p.style === 'game' ? F(t('inner'), fld.color('fill', p.fill || '#1c2140')) + F(t('inner2'), fld.color('fill2', p.fill2 || '#0d1024')) : '') +
+        F(t('border'), fld.range('border', p.border == null ? 4 : p.border, 0, 30, 1, 'px')) +
+        (p.style === 'glass' ? F(t('glass_op'), fld.range('opacity', p.opacity == null ? 0.62 : p.opacity, 0, 1, 0.02)) : '') +
+        fld.bool('stripes', p.stripes !== false, t('stripes')) + fld.bool('glow', p.glow !== false, t('glow')) + fld.bool('shadow', p.shadow !== false, t('shadow')));
+    case 'text': return F(t('content'), fld.tpl('text', p.text || ''), true) + rankIcField(p) + textFields(p, { extra: fld.bool('fit', p.fit !== false, t('fit')) });
     case 'chip': return F(t('content'), fld.tpl('text', p.text || ''), true) + rankIcField(p) +
       F(t('tone'), fld.seg('tone', p.tone || 'plain', [['plain', t('tone_plain')], ['change', t('tone_change')]])) +
       (p.tone === 'change' ? F(t('change_of'), fld.seg('changeOf', p.changeOf || 'elo', [['elo', t('elo')], ['trophies', t('trophies')]])) + fld.bool('hideZero', p.hideZero !== false, t('hide_zero'))
         : F(t('bgc'), fld.color('bg', p.bg || 'rgba(255,255,255,.12)', true))) +
       F(t('radius'), fld.range('radius', p.radius == null ? 8 : p.radius, 0, 60, 1, 'px')) + '<div class="gt" style="margin-top:8px">' + t('g_text') + '</div>' + textFields(p, { noAlign: true });
     case 'rankIcon': return F(t('which'), fld.seg('which', p.which || 'current', [['current', t('w_current')], ['next', t('w_next')], ['best', t('w_best')]])) +
-      fld.bool('glow', p.glow !== false, t('glow')) + (p.which === 'next' ? fld.bool('dim', p.dim !== false, t('dim')) : '');
+      fld.bool('glow', p.glow !== false, t('glow')) + (p.which === 'next' ? fld.bool('dim', p.dim === true, t('dim')) : '');
     case 'icon': return F(t('ic_shape'), fld.select('icon', p.icon || 'trophy', BOR.ICON_NAMES.map(k => [k, t('ic_' + k)])), true) +
       fld.bool('glow', p.glow !== false, t('glow')) + (p.glow !== false ? F(t('color'), fld.color('color', p.color || '#ffe14d', true)) : '');
     case 'bar': return F(t('source'), fld.seg('source', p.source || 'rank', [['rank', t('src_rank')], ['trophies', t('src_trophies')], ['goal', t('src_goal')]]), true) +
       (p.source === 'goal'
         ? F(t('goal_of'), fld.seg('goalOf', p.goalOf || 'elo', [['elo', t('elo')], ['trophies', t('trophies')]])) + F(t('goal_from'), fld.num('goalFrom', p.goalFrom || 0, 0)) + F(t('goal_to'), fld.num('goal', p.goal || 0, 0)) +
           F(t('goal_text'), fld.tpl('goalText', p.goalText || '', [['goal', 'Ціль', 'Goal'], ['goalLeft', 'Залишилось', 'Left']]), true) + F(t('done_text'), fld.text('doneText', p.doneText || '', BOR.WORDS[cur().lang || 'uk'].goalDone))
-        : F(t('content'), fld.tpl('text', p.text || ''), true) + F(t('max_text'), fld.text('maxText', p.maxText || '', BOR.WORDS[cur().lang || 'uk'].max))) +
-      F(t('color'), fld.color('color', p.color || 'rank', true)) + F(t('color2'), fld.color('color2', p.color2 || 'rank2', true)) +
-      F(t('track'), fld.color('track', p.track || 'rgba(0,0,0,.55)')) + F(t('radius'), fld.range('radius', p.radius == null ? Math.round(e.h / 2) : p.radius, 0, 60, 1, 'px')) +
-      fld.bool('sweep', p.sweep !== false, t('sweep')) + fld.bool('showText', p.showText !== false, t('show_text')) +
-      (p.showText !== false ? '<div class="gt" style="margin-top:8px">' + t('g_text') + '</div>' + textFields(p, { noAlign: true, colorKey: 'textColor', color2Key: 'textColor2', colorLabel: t('text_color') }) : '');
+        : F(t('content'), fld.tpl('text', p.text || ''), true)) +
+      F(t('color'), fld.color('color', p.color || 'rank', true)) +
+      more('look', t('more_look'), (p.source === 'goal' ? '' : F(t('max_text'), fld.text('maxText', p.maxText || '', BOR.WORDS[cur().lang || 'uk'].max))) +
+        F(t('color2'), fld.color('color2', p.color2 || 'rank2', true)) +
+        F(t('track'), fld.color('track', p.track || 'rgba(0,0,0,.55)')) + F(t('radius'), fld.range('radius', p.radius == null ? Math.round(e.h / 2) : p.radius, 0, 60, 1, 'px')) +
+        fld.bool('sweep', p.sweep !== false, t('sweep')) + fld.bool('showText', p.showText !== false, t('show_text'))) +
+      (p.showText !== false ? '<div class="gt" style="margin-top:12px">' + t('g_text') + '</div>' + textFields(p, { noAlign: true, colorKey: 'textColor', color2Key: 'textColor2', colorLabel: t('text_color') }) : '');
     case 'games': return F(t('count'), fld.range('count', p.count || 5, 1, BOR.GAMES_MAX, 1)) + F(t('mode'), fld.seg('mode', p.mode || 'ranked', [['ranked', t('m_ranked')], ['trophies', t('m_trophies')], ['all', t('m_all')]])) +
-      F(t('align'), fld.seg('align', p.align || 'left', [['left', '⇤'], ['center', '↔'], ['right', '⇥']])) + F(t('gap'), fld.range('gap', p.gap == null ? 9 : p.gap, 0, 40, 1, 'px')) +
       F(t('order'), fld.seg('order', p.order || 'newLeft', [['newLeft', t('ord_new')], ['oldLeft', t('ord_old')]]), true) +
-      fld.bool('letters', p.letters !== false, t('letters')) + fld.bool('score', p.score, t('score_on')) + (p.score ? F(t('score_size'), fld.range('scoreSize', p.scoreSize == null ? 0.4 : p.scoreSize, 0.2, 0.7, 0.02)) : '') + fld.bool('showLive', p.showLive !== false, t('live_on')) +
-      fld.bool('delta', p.delta !== false, t('delta_on')) + (p.delta !== false ? '<p class="hint" style="margin:2px 0 8px">' + t('delta_hint') + '</p>' + F(t('delta_size'), fld.range('deltaSize', p.deltaSize == null ? 0.3 : p.deltaSize, 0.15, 0.6, 0.01)) : '') +
-      fld.bool('fire', p.fire !== false, t('fire_on')) +
-      (p.fire !== false ? F(t('fire_c'), fld.color('fireColor', p.fireColor || '#ffb21f', true)) : '') +
-      fld.bool('showLabel', p.showLabel !== false, t('show_label')) +
-      (p.showLabel !== false ? F(t('label'), fld.text('label', p.label || '')) + F(t('font'), fld.font('font', p.font || 'Rubik')) + F(t('size'), fld.range('size', p.size || 14, 6, 60, 1, 'px')) + F(t('color'), fld.color('color', p.color || '#ffffff', true)) : '');
+      fld.bool('delta', p.delta !== false, t('delta_on')) +
+      fld.bool('showLabel', p.showLabel !== false, t('show_label')) + (p.showLabel !== false ? F(t('label'), fld.text('label', p.label || '')) : '') +
+      more('look', t('more_look'), F(t('align'), fld.seg('align', p.align || 'left', [['left', '⇤'], ['center', '↔'], ['right', '⇥']])) + F(t('gap'), fld.range('gap', p.gap == null ? 9 : p.gap, 0, 40, 1, 'px')) +
+        fld.bool('letters', p.letters !== false, t('letters')) + fld.bool('score', p.score, t('score_on')) + (p.score ? F(t('score_size'), fld.range('scoreSize', p.scoreSize == null ? 0.4 : p.scoreSize, 0.2, 0.7, 0.02)) : '') + fld.bool('showLive', p.showLive !== false, t('live_on')) +
+        (p.delta !== false ? '<p class="hint" style="margin:2px 0 8px">' + t('delta_hint') + '</p>' + F(t('delta_size'), fld.range('deltaSize', p.deltaSize == null ? 0.3 : p.deltaSize, 0.15, 0.6, 0.01)) : '') +
+        fld.bool('fire', p.fire !== false, t('fire_on')) + (p.fire !== false ? F(t('fire_c'), fld.color('fireColor', p.fireColor || '#ff7a1a', true)) : '') +
+        (p.showLabel !== false ? F(t('font'), fld.font('font', p.font || 'Rubik')) + F(t('size'), fld.range('size', p.size || 14, 6, 60, 1, 'px')) + F(t('color'), fld.color('color', p.color || '#ffffff', true)) : ''));
+    case 'record': return F(t('mode'), fld.seg('mode', p.mode || 'ranked', [['ranked', t('m_ranked')], ['all', t('m_all')]])) +
+      F(t('rec_style'), fld.seg('style', p.style || 'auto', [['auto', t('auto')], ['words', t('rec_words')], ['icons', t('rec_icons')]]), true) +
+      F(t('size'), fld.range('size', p.size || Math.round(e.h * 0.6), 8, 80, 1, 'px')) +
+      F(t('align'), fld.seg('align', p.align || 'center', [['left', '⇤'], ['center', '↔'], ['right', '⇥']]));
     case 'fire': return '<p class="hint" style="margin-top:0">' + t('fire_hint') + '</p>' +
       F(t('fire_show'), fld.seg('show', p.show || 'last', [['last', t('fs_last')], ['count', t('fs_count')]]), true) +
       (p.show === 'count' ? fld.bool('showZero', p.showZero, t('show_zero')) : '') +
-      fld.bool('fireGlow', p.fireGlow !== false, t('glow')) + (p.fireGlow !== false ? F(t('fire_c'), fld.color('color', p.color || '#ffb21f', true)) : '') +
+      fld.bool('fireGlow', p.fireGlow !== false, t('fire_ic')) + (p.fireGlow !== false ? F(t('fire_c'), fld.color('color', p.color || '#ffb21f', true)) : '') +
       F(t('content'), fld.tpl('text', p.text == null ? '' : p.text), true) + '<div class="gt" style="margin-top:8px">' + t('g_text') + '</div>' +
       textFields(p, { colorKey: 'textColor', color2Key: 'textColor2', colorLabel: t('text_color') });
     case 'stats': return F(t('style'), fld.seg('style', p.style || 'cards', [['cards', t('st_cards')], ['inline', t('st_inline')]]), true) +
-      itemsField(p) + fld.bool('hideEmpty', p.hideEmpty !== false, t('hide_empty')) + fld.bool('icons', p.icons !== false, t('icons')) +
+      itemsField(p) + more('look', t('more_look'), fld.bool('hideEmpty', p.hideEmpty !== false, t('hide_empty')) + fld.bool('icons', p.icons !== false, t('icons')) +
       (p.style === 'inline'
         ? fld.bool('inlineLabels', p.inlineLabels, t('inline_labels')) + F(t('sep'), fld.text('sep', p.sep == null ? ' · ' : p.sep)) + F(t('align'), fld.seg('align', p.align || 'left', [['left', '⇤'], ['center', '↔'], ['right', '⇥']]))
         : F(t('cols'), fld.select('cols', p.cols || 0, [[0, t('auto')], [1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6']])) + F(t('gap'), fld.range('gap', p.gap == null ? 8 : p.gap, 0, 40, 1, 'px')) +
           fld.bool('textLeft', p.textAlign === 'left', t('text_left')) + fld.bool('showLabels', p.showLabels !== false, t('labels')) +
           (p.showLabels !== false ? F(t('label_size'), fld.range('labelSize', p.labelSize || 11, 6, 40, 1, 'px')) + F(t('label_color'), fld.color('labelColor', p.labelColor || 'rgba(255,255,255,.78)', true)) + fld.bool('labelUpper', p.labelUpper !== false, t('upper')) : '') +
-          cardFields(p)) +
-      '<div class="gt" style="margin-top:8px">' + t('g_text') + '</div>' + textFields(p, { noAlign: true, colorKey: 'textColor', color2Key: 'textColor2', colorLabel: t('text_color') });
+          cardFields(p))) +
+      '<div class="gt" style="margin-top:12px">' + t('g_text') + '</div>' + textFields(p, { noAlign: true, colorKey: 'textColor', color2Key: 'textColor2', colorLabel: t('text_color') });
     case 'brawlers': return F(t('br_src'), fld.seg('source', p.source || 'recent', [['recent', t('br_recent')], ['top', t('br_top')]]), true) +
       F(t('count'), fld.range('count', p.count || 3, 1, 6, 1)) + F(t('br_layout'), fld.seg('layout', p.layout || 'cols', [['cols', t('bl_cols')], ['tiles', t('bl_tiles')], ['rows', t('bl_rows')]])) +
       F(t('b_style'), fld.seg('style', p.style || 'borderless', [['borderless', t('b_borderless')], ['portrait', t('b_portrait')]])) +
-      F(t('gap'), fld.range('gap', p.gap == null ? 8 : p.gap, 0, 40, 1, 'px')) +
+      more('look', t('more_look'), F(t('gap'), fld.range('gap', p.gap == null ? 8 : p.gap, 0, 40, 1, 'px')) +
       fld.bool('showMax', p.showMax !== false, t('show_max')) + (p.showMax !== false && p.layout !== 'cols' ? F(t('rec_text'), fld.text('maxText', p.maxText || '', S.lang === 'en' ? 'best {max}' : 'рекорд {max}')) : '') +
       fld.bool('showPrestige', p.showPrestige !== false, t('prestige')) + fld.bool('showPower', p.showPower, t('show_power')) + F(t('size') + ' 2', fld.range('subSize', p.subSize || Math.round((p.size || 15) * 0.66), 6, 40, 1, 'px')) +
-      cardFields(p) + '<div class="gt" style="margin-top:8px">' + t('g_text') + '</div>' + textFields(p, { noAlign: true, colorKey: 'textColor', color2Key: 'textColor2', colorLabel: t('text_color') });
+      cardFields(p)) + '<div class="gt" style="margin-top:12px">' + t('g_text') + '</div>' + textFields(p, { noAlign: true, colorKey: 'textColor', color2Key: 'textColor2', colorLabel: t('text_color') });
     case 'brawler': case 'avatar': case 'image':
       return (e.type === 'brawler' ? F(t('b_style'), fld.seg('style', p.style || 'borderless', [['borderless', t('b_borderless')], ['portrait', t('b_portrait')]])) : '') +
         (e.type === 'image' ? F(t('src'), '<button class="btn small" id="pickImg">' + t('pick_file') + '</button>' + fld.text('src', /^data:/.test(p.src || '') ? '' : p.src || '', t('url_ph')), true) : '') +
@@ -1351,12 +1464,11 @@ function elFields(e) {
   const anim = F(t('anim_in'), '<select class="input" data-e="anim">' + ['none', 'pop', 'fade', 'slideUp', 'slideLeft', 'zoom'].map(v => '<option value="' + v + '"' + ((e.anim || 'none') === v ? ' selected' : '') + '>' + t('a_' + v) + '</option>').join('') + '</select>') +
     F(t('delay'), erange('delay', e.delay || 0, 0, 3, 0.05, 's')) +
     F(t('loop'), '<select class="input" data-e="loop">' + ['none', 'bob', 'pulse', 'float'].map(v => '<option value="' + v + '"' + ((e.loop || 'none') === v ? ' selected' : '') + '>' + t('l_' + v) + '</option>').join('') + '</select>');
-  return '<div class="group"><div class="ehead"><span class="lic">' + IC(e.type) + '</span><input class="input grow" data-e="name" value="' + esc(e.name || '') + '" style="width:auto">' +
-    '<button class="btn small icon" id="dupEl" title="' + t('dup_el') + ' (Ctrl+D)">' + IC('copy') + '</button><button class="btn small icon danger" id="delEl" title="' + t('del_el') + ' (Delete)">' + IC('trash') + '</button></div>' +
+  return '<div class="group"><div class="ehead"><span class="lic">' + IC(e.type) + '</span><input class="input grow" data-e="name" value="' + esc(e.name || '') + '" style="width:auto"></div>' +
+    '<div class="row" style="gap:6px;margin-bottom:8px"><button class="btn small grow" id="dupEl" title="Ctrl+D">' + IC('copy') + t('dup_btn') + '</button><button class="btn small danger grow" id="delEl" title="Delete">' + IC('trash') + t('del_btn') + '</button></div>' +
     (e.grp ? '<div class="row" style="margin-bottom:4px"><span class="hint grow">' + t('in_grp') + (e.gname ? ' «' + esc(e.gname) + '»' : '') + '</span><button class="btn small" id="toGrp">' + IC('group') + t('sel_grp') + '</button></div>' : '') +
-    '</div><div class="group"><div class="gt">' + t('g_pos') + '</div>' + pos + alignRow() + '</div>' +
-    '<div class="group"><div class="gt">' + t('g_look') + '</div>' + typeFields(e) + '</div>' +
-    more('fx', t('g_fx'), fx) + more('anim', t('g_anim'), anim) + more('order', t('order_t'), orderRow());
+    '</div><div class="group"><div class="gt">' + t('el_settings') + '</div>' + typeFields(e) + '</div>' +
+    more('pos', t('pos_more'), pos + alignRow() + orderRow()) + more('fx', t('g_fx'), fx) + more('anim', t('g_anim'), anim);
 }
 function erange(k, v, min, max, step, unit) { return '<div class="rng"><input type="range" data-e="' + k + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + v + '"><span data-showe="' + k + '">' + v + unit + '</span></div>'; }
 
@@ -1372,17 +1484,16 @@ function groupFields(els) {
 
 function overlayFields(o) {
   const sz = BOR.outSize(o), k = BOR.outScale(o);
-  return '<div class="group">' +
-    F(t('ov_name'), '<input class="input" data-o="name" value="' + esc(o.name) + '" maxlength="60">', true) +
-    F(t('ov_size'), '<div class="quad"><label>W<input type="number" data-o="w" value="' + o.w + '" min="20" max="4000"></label><label>H<input type="number" data-o="h" value="' + o.h + '" min="20" max="4000"></label></div>', true) +
-    F(t('quality'), fld.seg('scale', String(k), [['1', '1×'], ['2', '2×'], ['3', '3×'], ['4', '4×']]).replace('data-seg="scale"', 'id="ovScale"') + '<span class="hint">' + t('q_hint') + '</span>', true) +
+  return '<div class="tip">' + t('click_tip') + '</div><div class="group">' +
+    F(t('size_wh'), '<div class="quad"><label>W<input type="number" data-o="w" value="' + o.w + '" min="20" max="4000"></label><label>H<input type="number" data-o="h" value="' + o.h + '" min="20" max="4000"></label></div>', true) +
     F(t('obs_link'), '<div class="link"><code>' + esc(obsLink(o)) + '</code><button class="btn small icon" id="cpy" title="' + t('copy') + '">' + IC('copy') + '</button></div>' +
       '<span class="outsize" id="outSz">' + t('in_obs', { w: '<b>' + sz.w + '</b>', h: '<b>' + sz.h + '</b>' }) + '</span>', true) +
-    F(t('ov_lang'), '<div class="seg" id="ovLang"><button data-v="uk" class="' + (o.lang !== 'en' ? 'on' : '') + '">UA</button><button data-v="en" class="' + (o.lang === 'en' ? 'on' : '') + '">EN</button></div>') +
-    '<label class="switch"><input type="checkbox" id="ovDemo"' + (o.demoInObs ? ' checked' : '') + '><span class="sw"></span><span>' + t('ov_demo') + '</span></label>' +
-    '<div class="row" style="gap:6px"><button class="btn small" id="oDup">' + IC('copy') + t('dup') + '</button><button class="btn small" id="oTpl">' + IC('star') + t('as_tpl') + '</button>' +
-    '<button class="btn small" id="oExp">' + IC('download') + t('export') + '</button>' + (presetOf(o) ? '<button class="btn small" id="oReset">' + IC('refresh') + t('reset_tpl') + '</button>' : '') + '<button class="btn small danger" id="oDel">' + IC('trash') + t('del') + '</button></div></div>' +
-    '<div class="tip">' + t('ov_hint') + '</div><details class="tip"><summary>' + t('keys_t') + '</summary>' + t('keys') + '</details>';
+    F(t('size_obs'), fld.seg('scale', String(k), SCALES.map(v => [String(v), v + '×'])).replace('data-seg="scale"', 'id="ovScale"'), true) + '</div>' +
+    more('ovx', t('adv'), F(t('ov_lang'), '<div class="seg" id="ovLang"><button data-v="uk" class="' + (o.lang !== 'en' ? 'on' : '') + '">UA</button><button data-v="en" class="' + (o.lang === 'en' ? 'on' : '') + '">EN</button></div>') +
+      '<label class="switch"><input type="checkbox" id="ovDemo"' + (o.demoInObs ? ' checked' : '') + '><span class="sw"></span><span>' + t('ov_demo') + '</span></label>') +
+    more('ovo', t('other'), '<div class="col"><button class="btn small" id="oDup">' + IC('copy') + t('dup') + '</button><button class="btn small" id="oTpl">' + IC('star') + t('as_tpl') + '</button>' +
+      (presetOf(o) ? '<button class="btn small" id="oReset">' + IC('refresh') + t('reset_tpl') + '</button>' : '') + '<button class="btn small danger" id="oDel">' + IC('trash') + t('del') + '</button></div>') +
+    more('keys', t('keys_t'), '<p class="hint" style="margin-top:0">' + t('keys') + '</p>');
 }
 
 function renderProps() {
@@ -1421,7 +1532,6 @@ function bindOverlayProps(box, o) {
   const outLine = () => { const s = BOR.outSize(o); $('#outSz', box).innerHTML = t('in_obs', { w: '<b>' + s.w + '</b>', h: '<b>' + s.h + '</b>' }); };
   $$('[data-o]', box).forEach(inp => inp.oninput = () => {
     const k = inp.dataset.o;
-    if (k === 'name') return change(() => { o.name = inp.value.slice(0, 60); }, 'oname'), syncToolbar();
     const v = clamp(Math.round(+inp.value || 0), 20, 4000);
     change(() => { o[k] = v; }, 'osize'); layoutCanvas(); outLine();
   });
@@ -1435,7 +1545,6 @@ function bindOverlayProps(box, o) {
   $('#cpy', box).onclick = () => copyText(obsLink(o), t('copied_obs'));
   $('#oDup', box).onclick = async () => { await flush(); const c = await cardAction('dup', o); if (c) openInWorkshop(c.id); };
   $('#oTpl', box).onclick = async () => { await flush(); await cardAction('tpl', o); };
-  $('#oExp', box).onclick = () => exportFile(o);
   if ($('#oReset', box)) $('#oReset', box).onclick = () => { change(() => { resetToPreset(o); }); S.sel = null; layoutCanvas(); renderProps(); toast(t('reset_tpl_ws')); };
   $('#oDel', box).onclick = () => cardAction('del', o);
 }
@@ -1596,8 +1705,9 @@ async function addPreset(p) {
 }
 async function seed() {
   // first start: the five ready overlays, so each has its OBS link right away
-  for (const p of PRESETS(S.lang).filter(x => x.group)) await addPreset(p);
-  await api('POST', '/api/settings', { seeded: true, tidied: true, restored: true });
+  for (const p of PRESETS(S.lang).filter(x => x.group && !x.mini)) await addPreset(p);
+  await api('POST', '/api/settings', { seeded: true, tidied: true, restored: true, fixed140: true });
+  S.server.settings.fixed140 = true;
 }
 // Once (1.2.6): the old 1.1 overlays that 1.2 moved to the archive come back to the list.
 async function restoreOld() {
@@ -1630,17 +1740,75 @@ async function tidyUp() {
   await api('POST', '/api/settings', { tidied: true });
   S.server.settings.tidied = true;
 }
+// Once (1.4.0): saved overlays get this version's fixes, without touching anything else.
+// Ranked: no bobbing rank icon, the next rank shown in full colour, 5 readable battle log tiles.
+// Everywhere: "this session" instead of "this stream"; the stopwatch symbol goes; the game's font that
+// an earlier build put on small texts goes back to the template's font. The old upright Ranked gets the new layout.
+function fixText(t, en) {
+  return typeof t !== 'string' ? t : t.replace(/за стрім(?![а-яіїєґ])/gi, 'за сесію').replace(/this stream\b/gi, 'this session')
+    .replace(/^СТРІМ СЬОГОДНІ$/, 'ЦЯ СЕСІЯ').replace(/^THIS STREAM$/, 'THIS SESSION').replace(/^⏱\s*\{timeStream\}$/, en ? '{timeStream} in matches' : '{timeStream} у матчах');
+}
+async function fix140() {
+  for (const o of overlays()) {
+    const before = JSON.stringify(o), p = presetOf(o), ranked = o.preset === 'ranked' || o.preset === 'vertical';
+    const els = Array.isArray(o.els) ? o.els : [];
+    if (p && o.preset === 'vertical' && els.some(e => e.type === 'text' && e.p && e.p.text === '›' && e.x === 164 && e.y === 136)) {
+      const L = clone(p.layout); o.w = L.w; o.h = L.h; o.els = L.els;
+    } else {
+      for (const e of els) {
+        if (!e || !e.p) continue;
+        if (e.p.text != null) e.p.text = fixText(e.p.text, o.lang === 'en');
+        if (typeof e.name === 'string') e.name = e.name.replace('за стрім', 'за сесію').replace('this stream', 'this session');
+        if (!ranked) continue;
+        if (e.type === 'rankIcon') { if (e.loop === 'bob') e.loop = 'none'; if (e.p.which === 'next' && e.p.dim) e.p.dim = false; }
+        if (e.type === 'games' && e.p.count === 10 && e.p.gap === 9.1) { Object.assign(e, { x: 28, y: 232, w: 292, h: 42 }); Object.assign(e.p, { count: 5, size: 11, upper: true, spacing: 1, gap: 7 });
+          const best = els.find(x => x.type === 'chip' && x.x === 314 && x.y === 238 && x.w === 152); if (best) Object.assign(best, { x: 328, w: 138 }); }
+        const twin = p && p.layout.els.find(x => x.id === e.id && x.type === e.type);
+        if (twin && twin.p.font === 'Rubik' && e.p.font === 'Lilita One') { e.p.font = 'Rubik'; if (twin.p.weight) e.p.weight = twin.p.weight; }
+      }
+    }
+    if (JSON.stringify(o) !== before) await putNow(o);
+  }
+  await api('POST', '/api/settings', { fixed140: true });
+  S.server.settings.fixed140 = true;
+}
+// Says on the start screen what is being loaded right now.
+function splash(uk, en) { const el = $('#splashText'); if (el) el.textContent = S.lang === 'en' ? en : uk; }
+function splashDone() { const el = $('#splash'); if (!el) return; el.classList.add('out'); setTimeout(() => el.remove(), 350); }
 async function start() {
-  await loadState(); await loadOverlays(); await loadData();
+  splash('Читаю налаштування…', 'Reading your settings…');
+  await loadState();
+  splash('Завантажую твої оверлеї…', 'Loading your overlays…');
+  await loadOverlays();
+  splash('Завантажую дані з Brawl Stars…', 'Loading data from Brawl Stars…');
+  // a slow game server must not keep the app closed: after 8 seconds it opens and the numbers arrive later
+  await Promise.race([loadData(), new Promise(r => setTimeout(r, 8000))]);
   if (!S.server.settings.seeded && !S.overlays.length) await seed();
   else if (!S.server.settings.tidied) await tidyUp();
   if (S.server.settings.tidied && !S.server.settings.restored) await restoreOld();
+  if (!S.server.settings.fixed140) await fix140();
   render();
   fetch('/api/update').then(r => r.json()).then(u => { if (u && u.newer) toast(t('upd_new', { v: u.latest }) + ' · ' + t('set_title')); }).catch(() => {});
   setInterval(async () => {
     await loadData(); refreshPill();
     if (S.view === 'ws') { const sel = $('#scaler'); if (sel && !S.demo) drawCanvas(); }
-    if (S.view === 'home' && !document.querySelector('.modal-bg')) drawThumbs();
+    if (S.view === 'home' && !document.querySelector('.modal-bg')) { if ($('#heroLoad') && !heroLoading()) renderHome(); else drawThumbs(); }
   }, 5000);
 }
-start().catch(err => { document.body.innerHTML = '<pre style="color:#fff;padding:20px">' + esc(err && err.stack || err) + '</pre>'; });
+start().then(splashDone).catch(err => { document.body.innerHTML = '<pre style="color:#fff;padding:20px">' + esc(err && err.stack || err) + '</pre>'; });
+// 1.3.1: 2-0 wins are marked with a small flame instead of a glow.
+Object.assign(L.uk, { fire_on: 'Вогник на перемогах 2:0', fire_c: 'Колір вогника', fire_ic: 'Вогник зліва',
+  fire_hint: 'Рейтинговий матч іде до двох перемог. Перемога 2:0 дає бонус до ело, і тоді тут з’являється напис 2:0 з вогником.' });
+Object.assign(L.en, { fire_on: 'Flame on 2-0 wins', fire_c: 'Flame colour', fire_ic: 'Flame on the left',
+  fire_hint: 'A ranked match is played to two round wins. A 2-0 win gives bonus Elo, and the 2-0 label with a flame appears here.' });
+Object.assign(L.uk, { obs1: 'На «Мої оверлеї» натисни «Копіювати для OBS» під потрібним оверлеєм.',
+  reset_all_none: 'Немає оверлеїв, створених із готових шаблонів. Створи їх із шаблонів на «Мої оверлеї».' });
+Object.assign(L.en, { obs1: 'On “My overlays” press “Copy for OBS” under the overlay.',
+  reset_all_none: 'No overlays were made from ready-made templates. Make one from a template on “My overlays”.' });Object.assign(L.uk, { use_now: 'Використати', added_copied: 'Додано. Посилання скопійовано, встав його в OBS', new_sub: '«Використати» — додати й одразу скопіювати посилання для OBS. «Змінити» — відкрити в майстерні.',
+  tpls_built: 'Додати готовий віджет', tpls_built_hint: '«Використати» копіює посилання для OBS одразу.',
+  t_record: 'Перемоги і поразки', d_record: 'Зелений і червоний лічильник', rec_style: 'Як показувати', rec_words: 'Словами', rec_icons: 'Значками', letters: 'Кружечок W / L на плитці' });
+Object.assign(L.en, { use_now: 'Use it', added_copied: 'Added. The link is copied, paste it into OBS', new_sub: '“Use it” adds the widget and copies its OBS link. “Edit” opens it in the workshop.',
+  tpls_built: 'Add a ready widget', tpls_built_hint: '“Use it” copies the OBS link right away.',
+  t_record: 'Wins and losses', d_record: 'A green and a red counter', rec_style: 'How to show', rec_words: 'Words', rec_icons: 'Icons', letters: 'W / L circle on a tile' });
+Object.assign(L.uk, { size_obs: 'Розмір в OBS', size_set: 'Тепер в OBS постав ширину {w} і висоту {h}' });
+Object.assign(L.en, { size_obs: 'Size in OBS', size_set: 'Now set width {w} and height {h} in OBS' });

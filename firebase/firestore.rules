@@ -1,10 +1,10 @@
 rules_version = '2';
 // YBrawl Studio: "Overlays from players".
 // Everyone can read approved overlays. Signed-in players can send their own overlay (it starts unapproved).
-// Only the owner (ADMIN_UID) can approve. A player can delete their own posts; the owner can delete any.
+// Only the owner (the account with this uid, same as adminUid in web/studio/community.js) can approve. A player can delete their own posts; the owner can delete any.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function admin() { return request.auth != null && request.auth.uid == 'ADMIN_UID'; }
+    function admin() { return request.auth != null && request.auth.uid == '8AXyln4WGbdhw1Y8hU7oSlFdS6s1'; }
     function mine() { return request.auth != null && resource.data.uid == request.auth.uid; }
 
     match /overlays/{id} {

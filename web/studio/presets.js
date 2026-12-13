@@ -47,17 +47,16 @@
       K.reset();
       return { w: 500, h: 300, els: [
         el('panel', 10, 10, 480, 280, K.panel(), K.frame),
-        el('text', 34, 28, 206, 26, merge(SMALL, { text: '{name} · ' + (uk ? 'рейтинг' : 'ranked'), size: 15, color: 'rankSoft' }), N('Нік', 'Name')),
-        el('chip', 246, 30, 72, 22, K.chip({ text: uk ? '{rwins}В · {rlosses}П' : '{rwins}W · {rlosses}L' }), N('Перемоги і поразки', 'Wins and losses')),
-        el('chip', 324, 30, 142, 22, K.chip({ text: '{eloChange} ' + (uk ? 'за сесію' : 'this session'), tone: 'change' }), N('Ело за сесію', 'Elo this session')),
+        el('text', 34, 28, 290, 26, merge(SMALL, { text: '{name} · ' + (uk ? 'рейтинг' : 'ranked'), size: 15, color: 'rankSoft' }), N('Нік', 'Name')),
+        el('chip', 326, 30, 140, 22, K.chip({ text: '{eloChange} ' + (uk ? 'за сесію' : 'this session'), tone: 'change' }), N('Ело за сесію', 'Elo this session')),
         el('text', 34, 56, 250, 50, merge(GAME, { text: '{rank}', size: 30 }), N('Назва рангу', 'Rank name')),
         el('text', 284, 54, 146, 52, merge(GAME, { text: '{elo}', size: 44, color: '#ffe14d', align: 'right' }), N('Ело', 'Elo')),
         el('text', 432, 70, 36, 34, merge(GAME, { text: 'ELO', size: 18 }), { name: 'ELO' }),
         el('bar', 118, 151, 264, 30, merge(GAME, { text: K.toNext, size: 17, color: 'rank', color2: 'rank2', sweep: true, source: 'rank' }), N('Смуга до рангу', 'Rank bar')),
-        el('rankIcon', 34, 118, 96, 96, { which: 'current', glow: true }, merge(N('Мій ранг', 'My rank'), { loop: 'bob' })),
-        el('rankIcon', 370, 118, 96, 96, { which: 'next', glow: true, dim: true }, N('Наступний ранг', 'Next rank')),
-        el('games', 34, 236, 270, 38, { count: 5, mode: 'ranked', label: K.last5, showLabel: true, font: 'Rubik', weight: 800, size: 14, color: 'rgba(255,255,255,.8)', gap: 8, score: true, fireSize: 0.35 }, N('Останні матчі', 'Last matches')),
-        el('chip', 314, 238, 152, 34, K.chip({ text: K.best, rankIcon: 'best', riSize: 2, size: 14 }), N('Рекорд', 'Best')),
+        el('rankIcon', 34, 118, 96, 96, { which: 'current', glow: true }, N('Мій ранг', 'My rank')),
+        el('rankIcon', 370, 118, 96, 96, { which: 'next', glow: true, dim: false }, N('Наступний ранг', 'Next rank')),
+        el('games', 28, 232, 292, 42, { count: 5, mode: 'ranked', label: K.last5, showLabel: true, font: 'Rubik', weight: 800, size: 11, upper: true, spacing: 1, color: 'rgba(255,255,255,.7)', gap: 7, score: true }, N('Останні матчі', 'Last matches')),
+        el('chip', 328, 238, 138, 34, K.chip({ text: K.best, rankIcon: 'best', riSize: 2, size: 14 }), N('Рекорд', 'Best')),
         el('rankup', 14, 14, 472, 272, { radius: 22 }, merge(N('Новий ранг', 'New rank'), { anim: 'none' }))
       ] };
     }
@@ -93,7 +92,7 @@
       var small = function (t) { return merge(SMALL, { text: t, size: 13, color: 'rgba(255,255,255,.75)', align: 'center' }); };
       return { w: 440, h: 300, els: [
         el('panel', 8, 8, 424, 284, K.panel('#4fc3ff', '#1452c8'), K.frame),
-        el('text', 70, 24, 300, 36, merge(GAME, { text: uk ? 'СТРІМ СЬОГОДНІ' : 'THIS STREAM', size: 28, color: '#ffe14d', align: 'center' }), N('Заголовок', 'Title')),
+        el('text', 70, 24, 300, 36, merge(GAME, { text: uk ? 'ЦЯ СЕСІЯ' : 'THIS SESSION', size: 28, color: '#ffe14d', align: 'center' }), N('Заголовок', 'Title')),
         el('fire', 352, 20, 70, 42, merge(GAME, { show: 'count', text: '×{flawless}', size: 22, align: 'center' }), N('Вогник 2:0', 'Flawless fire')),
         el('text', 30, 66, 120, 56, big('{wins}', '#2fcf55'), N('Перемоги', 'Wins')),
         el('text', 30, 120, 120, 20, small(uk ? 'перемоги' : 'wins'), N('Підпис перемог', 'Wins label')),
@@ -102,7 +101,7 @@
         el('text', 290, 66, 120, 56, big('{winrate}', '#ffffff'), N('Відсоток перемог', 'Win %')),
         el('text', 290, 120, 120, 20, small(uk ? 'перемог %' : 'win rate'), N('Підпис відсотка', 'Win % label')),
         el('chip', 30, 154, 186, 30, K.chip({ text: (uk ? '{games} матчів' : '{games} matches'), size: 15, radius: 9, bg: 'rgba(255,255,255,.12)' }), N('Матчі', 'Matches')),
-        el('chip', 224, 154, 186, 30, K.chip({ text: '⏱ {timeStream}', size: 15, radius: 9, bg: 'rgba(255,255,255,.12)' }), N('Час у матчах', 'Time in matches')),
+        el('chip', 224, 154, 186, 30, K.chip({ text: uk ? '{timeStream} у матчах' : '{timeStream} in matches', size: 15, radius: 9, bg: 'rgba(255,255,255,.12)' }), N('Час у матчах', 'Time in matches')),
         el('text', 30, 190, 380, 28, { text: (uk ? 'ело {eloChange} · трофеї {trophyChange} · серія {streak}' : 'Elo {eloChange} · trophies {trophyChange} · streak {streak}'), font: 'Rubik', weight: 800, size: 15, color: '#ffffff', align: 'center', outline: 1, shadow: true }, N('Рядок змін', 'Changes line')),
         el('games', 30, 228, 380, 46, { count: 8, mode: 'all', showLabel: false, gap: 8, align: 'center', score: true }, N('Останні матчі', 'Last matches'))
       ] };
@@ -126,7 +125,28 @@
       ] };
     }
 
+    // The ranked banner stood upright, for a narrow spot on the stream. The wide one stays as it is.
+    function vertical() {
+      K.reset();
+      return { w: 300, h: 500, els: [
+        el('panel', 10, 10, 280, 480, K.panel(), K.frame),
+        el('text', 26, 26, 248, 24, merge(SMALL, { text: '{name} · ' + (uk ? 'рейтинг' : 'ranked'), size: 14, color: 'rankSoft', align: 'center' }), N('Нік', 'Name')),
+        el('rankIcon', 30, 58, 128, 128, { which: 'current', glow: true }, N('Мій ранг', 'My rank')),
+        el('text', 158, 104, 28, 36, merge(GAME, { text: '›', size: 34, align: 'center', color: 'rankSoft' }), N('Стрілка', 'Arrow')),
+        el('rankIcon', 184, 78, 88, 88, { which: 'next', glow: true, dim: false }, N('Наступний ранг', 'Next rank')),
+        el('text', 24, 190, 252, 40, merge(GAME, { text: '{rank}', size: 30, align: 'center' }), N('Назва рангу', 'Rank name')),
+        el('text', 24, 228, 252, 52, merge(GAME, { text: '{elo} ELO', size: 40, color: '#ffe14d', align: 'center' }), N('Ело', 'Elo')),
+        el('chip', 80, 284, 140, 24, K.chip({ text: '{eloChange} ' + (uk ? 'за сесію' : 'this session'), tone: 'change', align: 'center' }), N('Ело за сесію', 'Elo this session')),
+        el('bar', 28, 318, 244, 30, merge(GAME, { text: K.toNext, size: 16, color: 'rank', color2: 'rank2', sweep: true, source: 'rank' }), N('Смуга до рангу', 'Rank bar')),
+        el('text', 24, 358, 252, 18, merge(SMALL, { text: K.last5, size: 12, color: 'rgba(255,255,255,.7)', align: 'center' }), N('Підпис матчів', 'Matches label')),
+        el('games', 26, 384, 248, 48, { count: 5, mode: 'ranked', showLabel: false, gap: 12, align: 'center', score: true, scoreSize: 0.28, deltaSize: 0.28 }, N('Останні матчі', 'Last matches')),
+        el('chip', 58, 444, 184, 32, K.chip({ text: K.best, rankIcon: 'best', riSize: 1.9, size: 14 }), N('Рекорд', 'Best')),
+        el('rankup', 14, 14, 272, 472, { radius: 22 }, merge(N('Новий ранг', 'New rank'), { anim: 'none' }))
+      ] };
+    }
+
     var L = [
+      ['vertical', uk ? 'Той самий Ranked, тільки стоячи' : 'The same Ranked, upright', vertical, uk ? 'Ranked вертикальний' : 'Ranked vertical'],
       ['ranked', uk ? 'Ігровий стиль, як твій банер' : 'Game style, like your banner', ranked],
       ['trophies', uk ? 'Золотий, з топ бійцями й престижем' : 'Golden, with top brawlers and prestige', trophies],
       ['profile', uk ? 'Макс. ранг, кубки, престиж і слава' : 'Best rank, trophies, prestige and fame', profile],
@@ -135,7 +155,7 @@
     ];
     var gname = {};
     GROUPS.forEach(function (g) { gname[g.key] = g.name; });
-    var out = L.map(function (x) { return { key: x[0], group: x[0], num: 1, name: gname[x[0]], desc: x[1], layout: x[2]() }; });
+    var out = L.map(function (x) { return { key: x[0], group: x[0], num: 1, name: gname[x[0]] || x[3], mini: !!x[3], desc: x[1], layout: x[2]() }; });
     out.push({ key: 'blank', group: '', num: 0, name: uk ? 'Порожній' : 'Blank', desc: uk ? 'Чисте полотно, збери все сам' : 'Empty canvas, build everything yourself', layout: { w: 500, h: 300, els: [] } });
     return out;
   };

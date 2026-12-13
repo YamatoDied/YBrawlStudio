@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -263,18 +264,18 @@ func TestPagesServed(t *testing.T) {
 // 1.1: the new rank icons, the Cyrillic font and the icon are inside the program, so they work offline.
 func TestBundledAssets(t *testing.T) {
 	e := newEnv(t)
-	// 1.3: one original fan-kit picture per tier; the old numbered files are gone.
-	for _, n := range []string{"bronze", "silver", "gold", "diamond", "mythic", "legendary", "masters", "pro"} {
-		p := "/shared/ranks/" + n + ".webp"
+	// 1.4: back to the 22 numbered rank pictures (each with its I, II or III built in); the tier files are gone.
+	for i := 0; i <= 21; i++ {
+		p := fmt.Sprintf("/shared/ranks/%d.webp", i)
 		w := e.do("GET", p, "", nil)
-		if w.Code != 200 || w.Body.Len() < 5000 || w.Body.Len() > 60000 || !strings.HasPrefix(w.Body.String(), "RIFF") {
+		if w.Code != 200 || w.Body.Len() < 1000 || w.Body.Len() > 80000 || !strings.HasPrefix(w.Body.String(), "RIFF") {
 			t.Errorf("%s: %d %d", p, w.Code, w.Body.Len())
 		}
 		if ct := w.Header().Get("Content-Type"); ct != "image/webp" {
 			t.Errorf("%s: content type %q", p, ct)
 		}
 	}
-	for _, p := range []string{"ranks/0", "ranks/21", "fame/alien", "prestige/trophy"} {
+	for _, p := range []string{"ranks/22", "ranks/mythic", "fame/alien", "prestige/trophy"} {
 		if w := e.do("GET", "/shared/"+p+".webp", "", nil); w.Code != 404 {
 			t.Errorf("%s should be gone: %d", p, w.Code)
 		}
@@ -293,7 +294,7 @@ func TestBundledAssets(t *testing.T) {
 			t.Errorf("%s: %d %d", p, w.Code, w.Body.Len())
 		}
 	}
-	if w := e.do("GET", "/api/state", "", nil); !strings.Contains(w.Body.String(), `"version":"1.3.0"`) {
+	if w := e.do("GET", "/api/state", "", nil); !strings.Contains(w.Body.String(), `"version":"1.4.0"`) {
 		t.Errorf("version: %s", w.Body.String())
 	}
 }

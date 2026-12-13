@@ -1,7 +1,10 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Overlay</title>
 <link rel="stylesheet" href="/shared/render.css">
-<style>html, body { margin: 0; background: transparent; overflow: hidden; }</style>
+<style>html, body { margin: 0; background: transparent; overflow: hidden; }
+#wait { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 99; padding: 6px 14px; border: 2px solid #000; border-radius: 10px; background: rgba(10,12,24,.86); color: #fff; white-space: nowrap;
+  font: 800 13px 'Rubik', sans-serif; box-shadow: 0 2px 0 #000; animation: wait-blink 1.4s ease-in-out infinite; }
+@keyframes wait-blink { 50% { opacity: .55; } }</style>
 </head><body><div id="root"></div>
 <script src="/shared/render.js"></script>
 <script>
@@ -27,7 +30,17 @@
     root.style.transformOrigin = '0 0';
     root.style.transform = k !== 1 ? 'scale(' + k + ')' : '';
     var d = data && data.player ? data : (layout.demoInObs ? BOR.demoData() : data);
-    try { BOR.render(root, layout, d, {}); } catch (e) { console.error(e); }
+    // The first seconds after the app starts: only the frame and a plain note that the numbers are on their way.
+    var wait = !(d && d.player) && !!(data && data.status && data.status.state === 'loading');
+    var show = wait ? { w: layout.w, h: layout.h, scale: layout.scale, quality: layout.quality, lang: layout.lang, els: (layout.els || []).filter(function (e) { return e.type === 'panel' || e.type === 'image'; }) } : layout;
+    for (var k2 in layout) if (!(k2 in show)) show[k2] = layout[k2];
+    try { BOR.render(root, show, d, {}); } catch (e) { console.error(e); }
+    var note = document.getElementById('wait');
+    if (wait && !note) {
+      note = document.createElement('div'); note.id = 'wait';
+      note.textContent = layout.lang === 'en' ? 'Loading data from Brawl Stars…' : 'Завантажую дані з Brawl Stars…';
+      root.firstChild.appendChild(note);
+    } else if (!wait && note) note.remove();
   }
   function loadLayout() {
     get('/api/overlays/' + encodeURIComponent(id), function (o) {

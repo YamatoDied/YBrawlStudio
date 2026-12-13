@@ -19,7 +19,7 @@ var webFS embed.FS
 
 const appID = "ybrawl-studio"
 
-var version = "1.3.0"
+var version = "1.4.0"
 
 type Server struct {
 	store   *Store
@@ -165,7 +165,7 @@ func (s *Server) state(w http.ResponseWriter, r *http.Request) {
 		"version": version, "port": s.port,
 		"settings": map[string]any{
 			"keySet": validKey(set.Key), "keyHint": hint, "tag": set.Tag, "lang": set.Lang,
-			"port": set.Port, "interval": set.Interval, "direct": set.Direct, "seeded": set.Seeded, "tidied": set.Tidied, "restored": set.Restored, "year": set.Year,
+			"port": set.Port, "interval": set.Interval, "direct": set.Direct, "seeded": set.Seeded, "tidied": set.Tidied, "restored": set.Restored, "fixed140": set.Fixed140, "year": set.Year,
 		},
 		"status": s.fetcher.Status(),
 	})
@@ -182,6 +182,7 @@ func (s *Server) saveSettings(w http.ResponseWriter, r *http.Request) {
 		Seeded   *bool   `json:"seeded"`
 		Tidied   *bool   `json:"tidied"`
 		Restored *bool   `json:"restored"`
+		Fixed140 *bool   `json:"fixed140"`
 		Year     *int    `json:"year"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<16)).Decode(&b); err != nil {
@@ -219,6 +220,9 @@ func (s *Server) saveSettings(w http.ResponseWriter, r *http.Request) {
 		}
 		if b.Restored != nil {
 			x.Restored = *b.Restored
+		}
+		if b.Fixed140 != nil {
+			x.Fixed140 = *b.Fixed140
 		}
 	})
 	if err != nil {

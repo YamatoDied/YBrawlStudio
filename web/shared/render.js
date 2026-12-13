@@ -208,8 +208,7 @@
   // A small rank picture that sits in front of a line of text ("Best 9 870" with the best rank's icon).
   // size: icon height in text heights (1.25 by default); a bigger icon stays centred on the letters.
   // One original fan-kit picture per tier (bronze ... pro); the tier number is written next to it, never drawn into the art.
-  function rankSrc(i) { return '/shared/ranks/' + RANKS[i][0].split(' ')[0].toLowerCase() + '.webp'; }
-  function rankNum(i) { return RANKS[i][0].split(' ').slice(1).join(' '); }
+  function rankSrc(i) { return '/shared/ranks/' + i + '.webp'; } // one picture per rank, the number is part of it
   function inlineRank(i, size) {
     if (i == null || i < 0) return '';
     var k = Number(size), st = '';
@@ -339,7 +338,7 @@
     return {
       demo: true, tag: me, year: 2019, now: now, elo: demoElo,
       session: { start: new Date(now - 2 * 3600000).toISOString(), startElo: 5150, startTrophies: 41190 },
-      stats: { stream: { games: 14, wins: 10, losses: 4, ranked: 14, flawless: 4, seconds: 4620 }, today: { games: 21, wins: 14, losses: 7, ranked: 21, flawless: 6, seconds: 6900 },
+      stats: { stream: { games: 14, wins: 10, losses: 4, ranked: 14, rwins: 10, rlosses: 4, flawless: 4, seconds: 4620 },today: { games: 21, wins: 14, losses: 7, ranked: 21, flawless: 6, seconds: 6900 },
         total: { games: 386, wins: 231, losses: 155, ranked: 300, flawless: 97, seconds: 126300 }, since: new Date(now - 9 * 86400000).toISOString() },
       player: { tag: me, name: 'BrawlStar', trophies: 41250, highestTrophies: 42010, expLevel: 212, club: { name: 'Ukraine Stars' },
         icon: { id: 28000000 }, rankedRankName: 'MYTHIC II', rankedElo: 5230, highestAllTimeRankedElo: 5620, highestAllTimeRankedRankName: 'MYTHIC III',
@@ -358,7 +357,8 @@
     if (v === 'rank') return c[0];
     if (v === 'rank2') return c[1];
     if (v === 'rankSoft') return mix(c[0], 0.45);
-    return String(v).replace(/[;{}<>"]/g, '');
+    // no url(): a shared overlay must not load anything from a stranger's server through a "colour"
+    return String(v).replace(/[;{}<>"\\]/g, '').replace(/(url|image-set)\s*\(/gi, '');
   }
   function fontOf(id) {
     for (var i = 0; i < FONTS.length; i++) if (FONTS[i].id === id) return FONTS[i];
@@ -387,7 +387,7 @@
     var c = rankColors(i);
     return '<div class="bo-ico' + (opts.dim ? ' dim' : '') + '">' +
       (opts.glow !== false ? '<div class="glow" style="background:radial-gradient(circle,' + c[0] + ' 0%,transparent 70%)"></div>' : '') +
-      '<img src="' + rankSrc(i) + '" alt="">' + (rankNum(i) ? '<b class="bo-rn" style="font-size:' + Math.max(9, Math.round((opts.size || 80) * 0.2)) + 'px">' + rankNum(i) + '</b>' : '') + '</div>';
+      '<img src="' + rankSrc(i) + '" alt=""></div>';
   }
   function initials(name, id, size) {
     var w = String(name || '').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
@@ -445,7 +445,7 @@
     if (!r) return '';
     var i = p.which === 'next' ? r.next : p.which === 'best' ? r.best : r.index;
     if (p.which === 'next' && i == null) return '';
-    return rankIcon(i, { dim: p.which === 'next' && p.dim !== false, glow: p.glow !== false, size: Math.min(w, h) });
+    return rankIcon(i, { dim: p.which === 'next' && p.dim === true, glow: p.glow !== false, size: Math.min(w, h) });
   };
 
   // The fame tier's own picture (from the game's fan kit).
@@ -501,7 +501,7 @@
   TYPES.games = function (p, info, w, h) {
     var n = Math.max(1, Math.min(GAMES_MAX, Math.round(num(p.count, 5)))), gap = num(p.gap, 9);
     var label = p.showLabel !== false && p.label ? gamesLabel(p.label, n) : '';
-    var labelW = label ? label.length * num(p.size, 14) * 0.56 + gap : 0;
+    var labelW = label ? label.length * (num(p.size, 14) * (p.upper ? 0.68 : 0.56) + num(p.spacing, 0)) + gap : 0;
     // tiles fit the element's width at any count (room for the W/L circle that sticks out on the right)
     var room = w - labelW, size = (room - gap * (n - 1)) / (n + 0.25);
     if (size < 16 && n > 1) { gap = Math.max(1, Math.min(gap, room / (n + 0.25) * 0.12)); size = (room - gap * (n - 1)) / (n + 0.25); }
@@ -510,27 +510,62 @@
     // newest on the left by default (reads like the game's battle log); "oldLeft" puts the newest on the right
     var oldLeft = p.order === 'oldLeft';
     if (oldLeft) list.reverse();
-    var fc1 = color(p.fireColor || '#ffb21f', info, '#ffb21f');
+    var fc1 = color(p.fireColor || '#ffb21f', info, '#ffb21f'), fc2 = color(p.fireColor2 || '#ff3d1f', info, '#ff3d1f');
     var html = '<div class="bo-games" style="gap:' + gap + 'px;justify-content:' + justify(p.align) + '">';
     if (label) html += '<span class="lbl" style="' + textStyle(p, info) + '">' + esc(label) + '</span>';
     for (var k = 0; k < n; k++) {
       var g = oldLeft ? list[k - (n - list.length)] : list[k];
       var box = 'width:' + size + 'px;height:' + size + 'px;';
       if (!g) { html += '<span class="bo-g none" style="' + box + '"></span>'; continue; }
-      var cls = (g.live ? 'live' : g.r) + (g.flawless && p.fire !== false ? ' flaw' : ''), outline = '-webkit-text-stroke:1px #000;paint-order:stroke fill;';
+      var cls = g.live ? 'live' : g.r, outline = '-webkit-text-stroke:1px #000;paint-order:stroke fill;';
       var letter = g.live ? g.wins + ':' + g.losses : { w: 'W', l: 'L', d: 'D' }[g.r];
-      // 2-0 wins get a glowing frame (no drawn flame: only game art is used for pictures).
-      var fire = '';
-      if (g.flawless && p.fire !== false) box += '--fc:' + fc1 + ';';
-      var score = !g.live && g.ranked && p.score && g.rounds > 1 ? '<span class="gs" style="font-size:' + Math.round(size * num(p.scoreSize, 0.4)) + 'px;' + outline + '">' + g.wins + ':' + g.losses + '</span>' : '';
-      var dl = p.delta !== false && !g.live && g.delta ? '<span class="gd ' + (g.delta > 0 ? 'up' : 'down') + '" style="font-size:' + Math.round(size * num(p.deltaSize, 0.3)) + 'px;' + outline + '">' +
+      // the score sits centred on top of the tile; a 2-0 win adds a small flame just to its left
+      var text = !g.live && g.ranked && p.score && g.rounds > 1 ? g.wins + ':' + g.losses : '';
+      var fire = g.flawless && p.fire !== false ? '<span class="gf">' + flame(fc1, fc2) + '</span>' : '';
+      var score = text || fire ? '<span class="gs' + (text ? '' : ' only') + '" style="font-size:' + Math.max(8, Math.round(size * num(p.scoreSize, 0.3))) + 'px">' + fire +
+        (text ? '<span class="gt">' + text + '</span>' : '') + '</span>' : '';
+      var dl = p.delta !== false && !g.live && g.delta ? '<span class="gd ' + (g.delta > 0 ? 'up' : 'down') + '" style="font-size:' + Math.max(8, Math.round(size * num(p.deltaSize, 0.3))) + 'px">' +
         (g.delta > 0 ? '+' : '−') + Math.abs(g.delta) + '</span>' : '';
       html += g.b
         ? '<span class="bo-g ' + cls + '" style="' + box + '"><span class="gb"><img src="' + CDN + 'brawlers/borderless/' + g.b.id + '.png" onerror="this.outerHTML=this.getAttribute(\'data-f\')" data-f="' + esc(initials(g.b.name, g.b.id, size)) + '"></span>' +
-          (p.letters !== false ? '<span class="gr" style="font-size:' + Math.round(size * (g.live ? 0.22 : 0.3)) + 'px;' + outline + '">' + letter + '</span>' : '') + score + fire + dl + '</span>'
-        : '<span class="bo-g ' + cls + ' solo" style="' + box + 'font-size:' + Math.round(size * (g.live ? 0.32 : 0.45)) + 'px;' + outline + '">' + letter + score + fire + dl + '</span>';
+          (p.letters !== false ? '<span class="gr" style="font-size:' + Math.round(size * (g.live ? 0.2 : 0.27)) + 'px;' + outline + '">' + letter + '</span>' : '') + score + dl + '</span>'
+        : '<span class="bo-g ' + cls + ' solo" style="' + box + 'font-size:' + Math.round(size * (g.live ? 0.32 : 0.45)) + 'px;' + outline + '">' + letter + score + dl + '</span>';
     }
     return html + '</div>';
+  };
+
+  // The 2-0 flame: a warm gradient with a black outline and a light core. Sized by the text around it (em).
+  var flameN = 0;
+  function flame(c1, c2) {
+    var id = 'bof' + (++flameN);
+    return '<svg class="bo-flame" viewBox="0 0 64 80" aria-hidden="true">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="' + (c2 || '#ff3d1f') + '"/><stop offset=".55" stop-color="' + c1 + '"/><stop offset="1" stop-color="#fff6b0"/></linearGradient></defs>' +
+      '<path d="M32 3C35 17 50 24 54 41c5 20-8 36-22 36S5 66 9 46c2-11 9-16 11-25 5 7 4 13 9 16C33 25 26 15 32 3z" fill="url(#' + id + ')" stroke="#000" stroke-width="6" stroke-linejoin="round" style="paint-order:stroke fill"/>' +
+      '<path d="M32 44c5 6 10 10 9 18-1 6-5 9-9 9s-9-3-9-9c0-5 4-8 6-12 1 3 2 4 3 4 1-3 0-6 0-10z" fill="#fff3a8" opacity=".9"/></svg>';
+  }
+
+  // A tick for a win, a cross for a loss, a dash for a draw.
+  function mark(res) {
+    var d = res === 'w' ? 'M4.5 13l5 5L20 6.5' : res === 'l' ? 'M6 6l12 12M18 6L6 18' : 'M5 12h14';
+    var line = '<path fill="none" stroke-linecap="round" stroke-linejoin="round" d="' + d + '" ';
+    return '<svg class="bo-ci" viewBox="0 0 24 24" aria-hidden="true">' + line + 'stroke="#000" stroke-width="8"/>' + line + 'stroke="#fff" stroke-width="4"/></svg>';
+  }
+  /* Wins and losses of this session: a green and a red badge. "words" spells them out, "icons" shows a tick and
+     a cross, "auto" picks words when there is room. */
+  TYPES.record = function (p, info, w, h) {
+    if (!info.ok) return '';
+    var ranked = p.mode !== 'all';
+    var won = Number(info.tokens[ranked ? 'rwins' : 'wins']) || 0, lost = Number(info.tokens[ranked ? 'rlosses' : 'losses']) || 0;
+    var size = num(p.size, Math.round(h * 0.6));
+    var words = p.style === 'words' || (p.style !== 'icons' && w >= size * 13);
+    var en = info.lang === 'en';
+    var shade = '-webkit-text-stroke:1.4px #000;paint-order:stroke fill;text-shadow:0 2px 0 rgba(0,0,0,.85);';
+    function badge(res, n, label) {
+      return '<span class="bo-rec ' + res + '" style="' + shade + '">' + (words ? n + ' ' + label : mark(res) + n) + '</span>';
+    }
+    return '<div class="bo-recs" style="font-size:' + size + 'px;justify-content:' + justify(p.align || 'center') + '">' +
+      badge('w', won, en ? (won === 1 ? 'WIN' : 'WINS') : plural(won, 'ПЕРЕМОГА', 'ПЕРЕМОГИ', 'ПЕРЕМОГ')) +
+      badge('l', lost, en ? (lost === 1 ? 'LOSS' : 'LOSSES') : plural(lost, 'ПОРАЗКА', 'ПОРАЗКИ', 'ПОРАЗОК')) + '</div>';
   };
 
   /* Current streak of wins or losses, in whole matches (a ranked best of 3 counts once), newest first.
@@ -566,7 +601,7 @@
   };
 
   /* 2-0 wins. show "last": shown while the last ranked match was a 2-0 win;
-     "count": how many 2-0 wins this session. Text only (no drawn flame). */
+     "count": how many 2-0 wins this session. A small flame stands left of the text. */
   TYPES.fire = function (p, info, w, h) {
     if (!info.ok) return '';
     var last = info.battles.filter(function (b) { return b.ranked && !b.live; })[0];
@@ -574,7 +609,8 @@
     var on = p.show === 'count' ? info.flawless > 0 || p.showZero : !!(last && last.flawless);
     if (!on) return '';
     var text = p.show === 'count' ? fill(p.text == null || p.text === '×{flawless}' ? '2:0 ×{flawless}' : p.text, info.tokens) : fill(p.text || '2:0', info.tokens);
-    return '<div class="bo-fire' + (p.fireGlow !== false ? ' glow' : '') + '" style="justify-content:' + justify(p.align || 'center') + ';--fc:' + c1 + '">' +
+    var ic = p.fireGlow !== false ? '<span class="gf" style="font-size:' + Math.round(num(p.size, 26) * 1.15) + 'px;line-height:1">' + flame(c1, color(p.color2 || '#ff3d1f', info, '#ff3d1f')) + '</span>' : '';
+    return '<div class="bo-fire" style="justify-content:' + justify(p.align || 'center') + '">' + ic +
       '<div class="bo-ln" style="flex:0 1 auto;width:auto;' + textStyle(barText(p), info) + '"><span data-fit="1">' + esc(text) + '</span></div></div>';
   };
 

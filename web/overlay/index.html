@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Overlay</title>
+<link rel="stylesheet" href="/shared/render.css">
+<style>html, body { margin: 0; background: transparent; overflow: hidden; }</style>
+</head><body><div id="root"></div>
+<script src="/shared/render.js"></script>
+<script>
+// OBS browser source: draws one overlay and keeps it up to date.
+// It asks the studio for new data every 3 seconds and for layout changes every 2 seconds,
+// so edits in the workshop show up in OBS without refreshing.
+(function () {
+  var id = decodeURIComponent(location.pathname.split('/').pop());
+  var root = document.getElementById('root'), layout = null, data = null, stamp = null;
+  function get(url, cb) {
+    var x = new XMLHttpRequest();
+    x.open('GET', url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now());
+    x.onload = function () { if (x.status === 200) { try { cb(JSON.parse(x.responseText)); } catch (e) {} } };
+    x.send();
+  }
+  function draw() {
+    if (!layout) return;
+    // Output quality: the overlay is laid out at its own size, then drawn k times bigger,
+    // so it looks the same at every size and stays sharp (OBS can shrink it back).
+    var k = BOR.outScale(layout);
+    document.body.style.width = Math.round(layout.w * k) + 'px';
+    document.body.style.height = Math.round(layout.h * k) + 'px';
+    root.style.transformOrigin = '0 0';
+    root.style.transform = k !== 1 ? 'scale(' + k + ')' : '';
+    var d = data && data.player ? data : (layout.demoInObs ? BOR.demoData() : data);
+    try { BOR.render(root, layout, d, {}); } catch (e) { console.error(e); }
+  }
+  function loadLayout() {
+    get('/api/overlays/' + encodeURIComponent(id), function (o) {
+      if (o.updated === stamp) return;
+      stamp = o.updated; layout = o; draw();
+    });
+  }
+  function loadData() { get('/api/data', function (d) { data = d; draw(); }); }
+  loadLayout(); loadData();
+  setInterval(loadLayout, 2000);
+  setInterval(loadData, 3000);
+})();
+</script></body></html>

@@ -1,0 +1,14 @@
+# builds
+*.exe
+*.exe.new
+*.exe.old
+*.zip
+/out*/
+
+# local settings and keys never go to the repo
+settings.txt
+settings.json
+session.json
+history-*.json
+overlays.json
+.env

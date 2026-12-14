@@ -4,6 +4,12 @@
 
 **EN** · A Windows app that makes Brawl Stars stream overlays for OBS: rank, Elo, trophies, match log, streaks and a mini profile. Ready presets, a workshop for your own overlays, Ukrainian and English, one-button updates.
 
+## Що нового в 1.5.0 · What's new in 1.5.0
+
+**UA** · Вкладка «Профіль»: графік ело з межами рангів і середньою сесією, ДНК гравця з порадою, хто тебе б'є, звіт і оцінка після кожного рейтингового матчу з рангами суперників, фільтри матчів, мапи з ротації гри з твоїм результатом, календар, рекорди, ціль і темп, друзі, картка гравця (картинка) і підсумки. Новий оверлей «Звіт після матчу». Історія збирається з 1.5.0, поки програма відкрита.
+
+**EN** · Profile tab: Elo graph with rank borders and your average session, player DNA with a tip, who beats you, a score and report after every ranked match with opponents' ranks, match filters, the game's map rotation with your results, calendar, records, goal and pace, friends, a player card (picture) and a recap. New "Match Report" overlay. History is collected from 1.5.0 on, while the app is open.
+
 ## Завантажити · Download
 
 Остання версія · Latest version: [Releases](../../releases/latest) → `YBrawlStudio-x.y.z-win64.zip`.

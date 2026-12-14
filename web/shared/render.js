@@ -38,8 +38,12 @@
 
   // Words the overlay elements show by themselves.
   var WORDS = {
-    uk: { locale: 'uk-UA', h: 'год', m: 'хв', max: 'МАКСИМАЛЬНИЙ РАНГ', newRank: 'НОВИЙ РАНГ!', none: 'ще немає рейтингових ігор', goalDone: 'ЦІЛЬ ДОСЯГНУТО!', rankup: 'Тут з’явиться святкування нового рангу', flawless: 'ЧИСТА ПЕРЕМОГА 2:0', yrs: 'р.' },
-    en: { locale: 'en-US', h: 'h', m: 'm', max: 'MAX RANK', newRank: 'NEW RANK!', none: 'no ranked games yet', goalDone: 'GOAL REACHED!', rankup: 'The new-rank celebration appears here', flawless: 'FLAWLESS 2-0', yrs: 'yrs' }
+    uk: { locale: 'uk-UA', h: 'год', m: 'хв', max: 'МАКСИМАЛЬНИЙ РАНГ', newRank: 'НОВИЙ РАНГ!', none: 'ще немає рейтингових ігор', goalDone: 'ЦІЛЬ ДОСЯГНУТО!', rankup: 'Тут з’явиться святкування нового рангу', flawless: 'ЧИСТА ПЕРЕМОГА 2:0', yrs: 'р.',
+      win: 'ПЕРЕМОГА', loss: 'ПОРАЗКА', foes: 'ело суперників', score: 'оцінка', reportHint: 'Тут на кілька секунд з’явиться звіт, коли закінчиться рейтинговий матч',
+      b_clean: 'ЧИСТО 2:0', b_comeback: 'КАМБЕК', b_star: 'ЗІРКА МАТЧУ', b_stronger: 'ПОБИВ СИЛЬНІШИХ', b_decider: 'ВИГРАВ 3-Й РАУНД' },
+    en: { locale: 'en-US', h: 'h', m: 'm', max: 'MAX RANK', newRank: 'NEW RANK!', none: 'no ranked games yet', goalDone: 'GOAL REACHED!', rankup: 'The new-rank celebration appears here', flawless: 'FLAWLESS 2-0', yrs: 'yrs',
+      win: 'VICTORY', loss: 'DEFEAT', foes: 'opponents’ elo', score: 'score', reportHint: 'A report shows here for a few seconds when a ranked match ends',
+      b_clean: 'CLEAN 2-0', b_comeback: 'COMEBACK', b_star: 'STAR PLAYER', b_stronger: 'BEAT STRONGER', b_decider: 'WON ROUND 3' }
   };
 
   // Data fields you can put into texts as {name}.
@@ -63,7 +67,11 @@
     ['wins3v3', 'Перемоги 3x3', '3v3 wins'], ['winsSolo', 'Перемоги соло', 'Solo wins'], ['winsDuo', 'Перемоги дуо', 'Duo wins'],
     ['brawlerCount', 'Бійців відкрито', 'Brawlers unlocked'], ['fame', 'Слава', 'Fame'], ['fameTier', 'Рівень слави', 'Fame tier'],
     ['prestige', 'Престиж (усього)', 'Total prestige'], ['accountYear', 'Рік акаунту', 'Account year'], ['accountAge', 'Років на акаунті', 'Account age'],
-    ['level', 'Рівень', 'Level'], ['club', 'Клуб', 'Club'], ['tag', 'Тег', 'Tag']
+    ['level', 'Рівень', 'Level'], ['club', 'Клуб', 'Club'], ['tag', 'Тег', 'Tag'],
+    ['avgWin', 'Ело за перемогу (середнє)', 'Elo per win (average)'], ['avgLoss', 'Ело за поразку (середнє)', 'Elo per loss (average)'],
+    ['winsToNext', 'Перемог до наступного рангу', 'Wins to next rank'],
+    ['goalElo', 'Ціль ело (з вкладки «Профіль»)', 'Elo goal (from the Profile tab)'], ['toGoal', 'Ело до цілі', 'Elo to the goal'], ['winsToGoal', 'Перемог до цілі', 'Wins to the goal'],
+    ['lastScore', 'Оцінка останнього матчу', 'Last match score']
   ];
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -76,6 +84,7 @@
   }
   function mix(hex, t) { return 'rgb(' + rgb(hex).map(function (v) { return Math.round(v + (255 - v) * t); }).join(',') + ')'; }
   function alpha(hex, a) { return 'rgba(' + rgb(hex).join(',') + ',' + a + ')'; }
+  function clampN(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function num(v, d) { v = Number(v); return v === v && isFinite(v) && v !== null ? v : d; }
 
   // ---------- data ----------
@@ -299,6 +308,17 @@
       nextStep: tr != null ? fmt(stepTo) : '—', toStep: tr != null ? fmt(stepTo - tr) : '—',
       topBrawler: top ? titleCase(top.name) : '—', topBrawlerTrophies: top ? fmt(top.trophies) : '—'
     };
+    // 1.5.0: pace from the app's own history (how much Elo a win brings on average) and the goal from the Profile tab
+    var avg = data.eloAvg || {}, aw = avg.win > 0 ? avg.win : null, goal = data.goal && data.goal.elo > 0 ? Number(data.goal.elo) : null;
+    info.tokens.avgWin = aw ? '+' + Math.round(aw) : '—';
+    info.tokens.avgLoss = avg.loss < 0 ? '−' + Math.round(-avg.loss) : '—';
+    info.tokens.winsToNext = aw && to != null && elo != null ? String(Math.max(0, Math.ceil((to - elo) / aw))) : '—';
+    info.tokens.goalElo = goal ? fmt(goal) : '—';
+    info.tokens.toGoal = goal && elo != null ? fmt(Math.max(0, goal - elo)) : '—';
+    info.tokens.winsToGoal = goal && aw && elo != null ? String(Math.max(0, Math.ceil((goal - elo) / aw))) : '—';
+    info.last = data.last || null;
+    var sc = info.last && global.BOI && info.last.match ? global.BOI.matchScore(info.last.match, info.last.rep, elo) : null;
+    info.tokens.lastScore = sc ? sc.score + '/10' : '—';
     info.step = tr != null ? { part: (tr - (stepTo - 1000)) / 1000, from: stepTo - 1000, to: stepTo } : null;
     return info;
   }
@@ -344,7 +364,11 @@
         icon: { id: 28000000 }, rankedRankName: 'MYTHIC II', rankedElo: 5230, highestAllTimeRankedElo: 5620, highestAllTimeRankedRankName: 'MYTHIC III',
         '3vs3Victories': 18452, soloVictories: 1290, duoVictories: 2311, fame: 12840, fameTierName: 'LUNAR III', totalPrestigeLevel: 7,
         brawlers: br.map(function (b, k) { return { id: b[0], name: b[1], power: 11, rank: 30 + k, trophies: Math.max(120, 3120 - k * 640), highestTrophies: Math.max(260, 3260 - k * 610), prestigeLevel: [3, 2, 1, 1][k] || 0 }; }) },
-      log: { items: items }
+      log: { items: items },
+      eloAvg: { win: 19, loss: -14 }, goal: { elo: 6000 },
+      last: { bn: 'SHELLY', match: { k: 'demo', t: now - 60000, r: 'w', rk: true, seq: 'lww', mode: 'gemGrab', map: 'Hard Rock Mine', b: 16000000, d: 21, eb: 5209, st: 2, ss: true,
+        m: [{ t: 'M1', n: 'Mate', b: 16000001 }, { t: 'M2', n: 'Mate', b: 16000004 }], f: [{ t: 'F1', n: 'Foe', b: 16000011 }, { t: 'F2', n: 'Foe', b: 16000005 }, { t: 'F3', n: 'Foe', b: 16000002 }] },
+        rep: { p: { M1: { e: 5150, r: 'MYTHIC II' }, M2: { e: 5260, r: 'MYTHIC II' }, F1: { e: 5470, r: 'MYTHIC II' }, F2: { e: 5390, r: 'MYTHIC II' }, F3: { e: 5420, r: 'MYTHIC II' } } } }
     };
   }
 
@@ -755,6 +779,43 @@
     if (!/^(https:\/\/|data:image\/(png|jpeg|gif|webp|svg\+xml);)/.test(src)) src = '';
     return picture(src, p);
   };
+  // 1.5.0: the report after a ranked match. In OBS it is hidden and pops up for a few seconds when a match ends;
+  // with "always" it stays on screen for 30 minutes after the match. In the workshop it shows the last (or a sample) match.
+  function reportHtml(p, info, w, h) {
+    var L = info.last, m = L && L.match;
+    if (!m || !global.BOI) return '';
+    var W = info.words, sc = global.BOI.matchScore(m, L.rep, info.raw.elo), win = m.r === 'w';
+    var k = Math.min(w / 460, h / 250), fs = function (n) { return Math.max(8, Math.round(n * k)); };
+    var c1 = win ? '#3ddc72' : '#ff5a5a', c2 = win ? '#0d7a34' : '#9a1020';
+    var seq = String(m.seq || ''), wins = seq.split('w').length - 1, losses = seq.length - wins;
+    var head = (win ? W.win : W.loss) + ' ' + (win ? wins + ':' + losses : wins + ':' + losses);
+    var t = function (n, c, extra) { return 'font-family:' + fontOf(p.font).css + ';font-size:' + fs(n) + 'px;color:' + (c || '#fff') + ';-webkit-text-stroke:' + Math.max(1, 1.3 * k).toFixed(1) + 'px #000;paint-order:stroke fill;text-shadow:0 ' + Math.max(1, Math.round(fs(n) * 0.07)) + 'px 0 rgba(0,0,0,.85);line-height:1.1;' + (extra || ''); };
+    var dots = '';
+    for (var i = 0; i < seq.length; i++) dots += '<span style="display:inline-block;width:' + fs(26) + 'px;height:' + fs(26) + 'px;margin-right:' + fs(6) + 'px;border-radius:' + fs(7) + 'px;border:' + fs(2.5) + 'px solid #000;background:' + (seq[i] === 'w' ? '#3ddc72' : '#ff5a5a') + ';box-shadow:0 ' + fs(2) + 'px 0 #000"></span>';
+    var badges = sc.badges.slice(0, 4).map(function (b) {
+      return '<span style="display:inline-block;padding:' + fs(3) + 'px ' + fs(8) + 'px;border-radius:' + fs(8) + 'px;border:' + fs(2) + 'px solid #000;background:' + (b === 'star' ? '#ffcf3a' : b === 'stronger' ? '#b07bff' : b === 'comeback' ? '#4fc3ff' : '#2fcf55') + ';' + t(12, '#fff', 'text-shadow:none;white-space:nowrap') + '">' + esc(W['b_' + b] || b) + '</span>';
+    }).join('');
+    var foe = sc.foes ? rankIndexByElo(Math.round(sc.foes.avg)) : -1;
+    var foeHtml = sc.foes ? '<div style="display:flex;align-items:center;gap:' + fs(6) + 'px">' + (foe >= 0 ? '<img src="' + rankSrc(foe) + '" style="width:' + fs(34) + 'px;height:' + fs(34) + 'px;object-fit:contain" alt="">' : '') +
+      '<div><div style="' + t(11, 'rgba(255,255,255,.75)', 'text-transform:uppercase;letter-spacing:1px') + '">' + esc(W.foes) + '</div><div style="' + t(17) + '">' + esc(info.fmt(Math.round(sc.foes.avg))) + '</div></div></div>' : '';
+    var delta = m.d != null ? '<div style="' + t(26, m.d >= 0 ? '#5dff83' : '#ff6b6b') + '">' + (m.d >= 0 ? '+' : '−') + Math.abs(m.d) + ' <span style="font-size:' + fs(15) + 'px">ELO</span></div>' : '';
+    return '<div style="position:absolute;inset:0;border-radius:' + fs(num(p.radius, 22)) + 'px;background:linear-gradient(140deg,#fff 0%,' + c1 + ' 20%,' + c2 + ' 62%,#000 100%);box-shadow:0 ' + fs(5) + 'px 0 #000,0 0 0 ' + fs(3) + 'px #000">' +
+      '<div style="position:absolute;inset:' + fs(4) + 'px;border-radius:' + fs(num(p.radius, 22) - 4) + 'px;background:radial-gradient(120% 90% at 15% 15%,' + alpha(c1, 0.35) + ',transparent 60%),linear-gradient(180deg,#1c2140,#0d1024);padding:' + fs(14) + 'px ' + fs(18) + 'px;box-sizing:border-box;display:flex;flex-direction:column;gap:' + fs(8) + 'px;overflow:hidden">' +
+      '<div style="display:flex;align-items:flex-start;gap:' + fs(10) + 'px"><div style="flex:1;min-width:0"><div style="' + t(34, c1) + '">' + esc(head) + '</div>' +
+      '<div style="' + t(13, 'rgba(255,255,255,.8)', 'margin-top:' + fs(3) + 'px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis') + '">' + esc(titleCase(L.bn || '') + (m.map ? ' · ' + m.map : '')) + '</div></div>' +
+      '<div style="flex:none;width:' + fs(74) + 'px;height:' + fs(74) + 'px;border-radius:50%;border:' + fs(3) + 'px solid #000;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffcf3a 45%,#c27000);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 ' + fs(3) + 'px 0 #000">' +
+      '<div style="' + t(34) + '">' + sc.score + '</div><div style="' + t(10, '#fff', 'text-transform:uppercase') + '">' + esc(W.score) + '</div></div></div>' +
+      '<div style="flex:none;line-height:0">' + dots + '</div><div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;align-content:flex-start;gap:' + fs(6) + 'px">' + badges + '</div>' +
+      '<div style="flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:' + fs(10) + 'px">' + delta + foeHtml + '</div></div></div>';
+  }
+  TYPES.report = function (p, info, w, h, ctx) {
+    if (ctx.edit) {
+      var html = reportHtml(p, info, w, h);
+      return html || '<div class="bo-rankup ghost"><span>' + esc(info.words.reportHint) + '</span></div>';
+    }
+    if (p.always && info.last && info.last.match && Date.now() - info.last.match.t < 30 * 60000) return '<div class="bo-report">' + reportHtml(p, info, w, h) + '</div>';
+    return '<div class="bo-report" style="display:none"></div>';
+  };
   TYPES.rankup = function (p, info, w, h, ctx) {
     if (ctx.edit) return '<div class="bo-rankup ghost" title="' + esc(info.words.rankup) + '"><span>' + esc(info.words.rankup) + '</span></div>';
     return '<div class="bo-rankup" style="display:none"></div>';
@@ -877,6 +938,26 @@
       }
       st.lastRank = info.rank.index;
     }
+    // 1.5.0: a ranked match just ended: show its report for a few seconds.
+    // The report waits up to a minute for the other players' ranks, which the app looks up right after the match.
+    var last = info.last && info.last.match;
+    if (!st.edit && last) {
+      var fresh = Date.now() - last.t < 3 * 60000, ready = !!info.last.rep || Date.now() - last.t > 70000;
+      if (st.lastReport === undefined) st.lastReport = fresh ? null : last.k; // a match from before the overlay opened isn't news
+      if (last.k !== st.lastReport && ready) {
+        st.lastReport = last.k;
+        if (fresh) for (var r = 0; r < els.length; r++) {
+          var re = els[r];
+          if (re.type !== 'report' || re.hidden || (re.p || {}).always) continue;
+          var rn = st.nodes[re.id], rb = rn && rn.querySelector('.bo-report');
+          if (!rb) continue;
+          rb.innerHTML = reportHtml(re.p || {}, info, num(re.w, 460), num(re.h, 250));
+          rb.style.display = ''; rb.className = 'bo-report'; void rb.offsetWidth; rb.className = 'bo-report play';
+          clearTimeout(rb._t);
+          (function (box, sec) { box._t = setTimeout(function () { box.style.display = 'none'; box.className = 'bo-report'; }, sec * 1000); })(rb, clampN(num((re.p || {}).sec, 12), 4, 60));
+        }
+      }
+    } else if (!st.edit && st.lastReport === undefined) st.lastReport = null;
     fitAll(stage);
     if (st.first && global.document && document.fonts && document.fonts.ready) {
       st.first = false;
@@ -900,7 +981,7 @@
     outScale: outScale, outSize: outSize,
     RANKS: RANKS, COLORS: COLORS, GAMES_MAX: GAMES_MAX, streakOf: streakOf, streakText: streakText, gamesLabel: gamesLabel, FAME: FAME, fameKey: fameKey, prestigeOf: prestigeOf, FONTS: FONTS, TOKENS: TOKENS, WORDS: WORDS, CDN: CDN,
     render: render, computeInfo: computeInfo, demoData: demoData, fill: fill, previewRankup: previewRankup,
-    rankIndex: rankIndex, battles: battles, ICON_NAMES: ICON_NAMES, STAT_ITEMS: STAT_ITEMS, STAT_DEFAULT: STAT_DEFAULT, battleTime: battleTime, esc: esc, types: TYPES
+    rankIndex: rankIndex, rankIndexByElo: rankIndexByElo, rankSrc: rankSrc, titleCase: titleCase, battles: battles, ICON_NAMES: ICON_NAMES, STAT_ITEMS: STAT_ITEMS, STAT_DEFAULT: STAT_DEFAULT, battleTime: battleTime, esc: esc, types: TYPES
   };
   global.BOR = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

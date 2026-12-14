@@ -6,6 +6,7 @@
     { key: 'trophies', name: 'Trophies', uk: 'Трофеї, зміна за сесію, до наступної тисячі і топ бійці з престижем', en: 'Trophies, change this session, to the next thousand and top brawlers with prestige' },
     { key: 'profile', name: 'Mini-Profile', uk: 'Макс. ранг, кубки, престиж, слава, рік акаунту і останні бійці', en: 'Best rank, trophies, prestige, fame, account year and recent brawlers' },
     { key: 'stream', name: 'Stream', uk: 'Перемоги, поразки, матчі й час за сесію', en: 'Wins, losses, matches and time this session' },
+    { key: 'report', name: 'Match Report', uk: 'Після кожного рейтингового матчу на кілька секунд: оцінка, значки, ело і суперники', en: 'For a few seconds after every ranked match: score, badges, Elo and opponents' },
     { key: 'mix', name: 'Mix', uk: 'Ранг, слава і топ бійці на одному полотні', en: 'Rank, fame and top brawlers on one canvas' }
   ];
 
@@ -145,13 +146,21 @@
       ] };
     }
 
+    function report() {
+      K.reset();
+      return { w: 500, h: 290, els: [
+        el('report', 20, 20, 460, 250, { sec: 12, radius: 22, font: 'Lilita One' }, merge(N('Звіт після матчу', 'Match report'), { anim: 'none' }))
+      ] };
+    }
+
     var L = [
       ['vertical', uk ? 'Той самий Ranked, тільки стоячи' : 'The same Ranked, upright', vertical, uk ? 'Ranked вертикальний' : 'Ranked vertical'],
       ['ranked', uk ? 'Ігровий стиль, як твій банер' : 'Game style, like your banner', ranked],
       ['trophies', uk ? 'Золотий, з топ бійцями й престижем' : 'Golden, with top brawlers and prestige', trophies],
       ['profile', uk ? 'Макс. ранг, кубки, престиж і слава' : 'Best rank, trophies, prestige and fame', profile],
       ['stream', uk ? 'Перемоги, поразки, матчі й час' : 'Wins, losses, matches and time', stream],
-      ['mix', uk ? 'Ранг, слава і топ бійці разом' : 'Rank, fame and top brawlers together', mix]
+      ['mix', uk ? 'Ранг, слава і топ бійці разом' : 'Rank, fame and top brawlers together', mix],
+      ['report', uk ? 'Оцінка 1–10 і значки після кожного матчу' : 'A 1-10 score and badges after every match', report]
     ];
     var gname = {};
     GROUPS.forEach(function (g) { gname[g.key] = g.name; });
@@ -214,6 +223,9 @@
           el('text', 200, 54, 100, 20, small(uk ? 'перемог %' : 'win rate'), N('Підпис відсотка', 'Win % label'))
         ];
       }),
+      B('report', 'Звіт після матчу', 'Match report', 460, 250, function () { return [
+        el('report', 0, 0, 460, 250, { sec: 12, radius: 22, font: 'Lilita One' }, merge(N('Звіт після матчу', 'Match report'), { anim: 'none' }))
+      ]; }),
       B('frame', 'Рамка', 'Frame', 480, 280, function () { return [el('panel', 0, 0, 480, 280, K.panel(), K.frame)]; })
     ];
   };

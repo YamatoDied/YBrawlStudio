@@ -340,12 +340,20 @@ const IC = (() => {
     image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
     rankup: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
     fame: '<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)"/>',
-    streak: '<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>'
+    streak: '<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>',
+    report: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><circle cx="15.5" cy="16" r="2"/>',
+    chart: '<path d="M4 4v16h16"/><path d="M7 15l4-5 3 3 5-6"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>', swords: '<path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M7 17l-3 3M17 17l3 3M9 15l-2 2M15 15l2 2"/>',
+    radar: '<path d="M12 3l8 6-3 10H7L4 9z"/><path d="M12 8l4 3-1.5 5h-5L8 11z"/>', trophy2: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8"/>',
+    friends: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+    card: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 16h7"/>', gift: '<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8c3 0 6-.5 6-2.5S14 4 12 8"/>',
+    left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>'
   };
   return name => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (P[name] || P.panel) + '</svg>';
 })();
 // What can be added, grouped by what a streamer is looking for.
-const CATS = [['cat_rank', ['rankIcon', 'bar', 'text', 'chip']], ['cat_games', ['record', 'games', 'streak', 'fire']],
+const CATS = [['cat_rank', ['rankIcon', 'bar', 'text', 'chip']], ['cat_games', ['record', 'games', 'streak', 'fire', 'report']],
   ['cat_prof', ['stats', 'brawlers', 'brawler', 'avatar', 'fame']], ['cat_deco', ['panel', 'icon', 'image', 'rankup']]];
 
 // ===================== state =====================
@@ -447,7 +455,7 @@ function statusInfo() {
   if (st.state !== 'ok' && st.last && new Date(st.last).getFullYear() > 2000) text += ' · ' + t('st_ok', { t: new Date(st.last).toLocaleTimeString(S.lang === 'en' ? 'en-US' : 'uk-UA', { hour: '2-digit', minute: '2-digit' }) });
   return { cls, text, state: st.state };
 }
-const TABS = [['home', 'nav_home', 'grid'], ['gal', 'nav_gal', 'globe'], ['set', 'nav_set', 'gear']];
+const TABS = [['home', 'nav_home', 'grid'], ['prof', 'nav_prof', 'user'], ['gal', 'nav_gal', 'globe'], ['set', 'nav_set', 'gear']];
 function renderSide() {
   const s = statusInfo();
   return '<aside class="sidebar"><div class="brand" title="YBrawl Studio"><img class="mark" src="/studio/icon.png" alt=""><div class="bt"><b>YBRAWL</b><span>STUDIO</span></div></div>' +
@@ -478,6 +486,7 @@ function render() {
   if (S.view === 'home') renderHome();
   else if (S.view === 'ws') renderWorkshop();
   else if (S.view === 'gal') renderCommunity();
+  else if (S.view === 'prof') renderProfile();
   else renderSettings();
 }
 function go(view) { S.view = view; if (view !== 'ws') S.sel = null; render(); }
@@ -901,6 +910,7 @@ const DEFAULTS = {
   avatar: () => ({ w: 90, h: 90, p: { radius: 16, frame: '#000000', frameWidth: 3, fit: 'cover', shadow: true } }),
   image: () => ({ w: 160, h: 160, p: { src: '', fit: 'contain', radius: 0 } }),
   rankup: () => ({ w: 420, h: 260, p: { radius: 22, size: 30 } }),
+  report: () => ({ w: 460, h: 250, p: { sec: 12, radius: 22, font: 'Lilita One', always: false } }),
   fame: () => ({ w: 90, h: 90, loop: 'bob', p: { glow: true } }),
   streak: () => ({ w: 300, h: 40, p: { mode: 'ranked', min: 2, winColor: '#5dff83', lossColor: '#ff6b6b', font: 'Lilita One', size: 24, outline: 1.4, shadow: true, fire: true } })
 };
@@ -1045,7 +1055,7 @@ function drawSel() {
   const cv = $('#canvas'); if (!cv) return;
   $$('.sel', cv).forEach(x => x.remove());
   const o = cur();
-  $$('.bo-el', cv).forEach(n => { const e = o.els.find(x => x.id === n.dataset.id); n.classList.toggle('offstage', !!(e && e.type === 'rankup' && S.sel !== e.id)); });
+  $$('.bo-el', cv).forEach(n => { const e = o.els.find(x => x.id === n.dataset.id); n.classList.toggle('offstage', !!(e && (e.type === 'rankup' || (e.type === 'report' && !(e.p || {}).always)) && S.sel !== e.id)); });
   const els = selEls().filter(e => !e.hidden); if (!els.length) return;
   const g = isG(S.sel), b = bboxOf(els), locked = els.every(e => e.locked);
   const one = !g && els[0];
@@ -1411,6 +1421,9 @@ function typeFields(e) {
       F(t('font'), fld.font('font', p.font || 'Lilita One')) + F(t('size'), fld.range('size', p.size || 30, 10, 90, 1, 'px')) +
       F(t('radius'), fld.range('radius', p.radius == null ? 22 : p.radius, 0, 80, 1, 'px')) + '<button class="btn small" id="prevRankup">' + IC('play') + t('preview') + '</button>';
     case 'fame': return '<p class="hint" style="margin-top:0">' + t('fame_hint') + '</p>' + fld.bool('glow', p.glow !== false, t('glow'));
+    case 'report': return '<p class="hint" style="margin-top:0">' + t('report_hint') + '</p>' + fld.bool('always', !!p.always, t('report_always')) +
+      (p.always ? '' : F(t('report_sec'), fld.range('sec', p.sec || 12, 4, 60, 1, ' s'))) + F(t('font'), fld.font('font', p.font || 'Lilita One')) +
+      F(t('radius'), fld.range('radius', p.radius == null ? 22 : p.radius, 0, 60, 1, 'px'));
     case 'streak': return '<p class="hint" style="margin-top:0">' + t('streak_hint') + '</p>' +
       F(t('mode'), fld.seg('mode', p.mode || 'ranked', [['ranked', t('m_ranked')], ['trophies', t('m_trophies')], ['all', t('m_all')]])) +
       F(t('streak_min'), fld.range('min', p.min == null ? 2 : p.min, 1, 5, 1)) +

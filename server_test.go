@@ -25,6 +25,11 @@ type env struct {
 	logCd int    // answer for /battlelog
 	auth  string // Authorization header the fake API saw
 	path  string
+	// 1.5.0: other players' profiles the fake API knows, the tags asked for, and event rotation calls
+	people map[string]string
+	others []string
+	events int
+	log    string // battle log to answer with, when set
 }
 
 func newEnv(t *testing.T) *env {
@@ -36,9 +41,27 @@ func newEnv(t *testing.T) *env {
 	e.store = st
 	e.f = newFetcher(st)
 	e.game = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/v1/events/rotation" {
+			e.events++
+			io.WriteString(w, `[{"startTime":"20261214T080000.000Z","endTime":"20261215T080000.000Z","slotId":1,"event":{"id":15000001,"mode":"gemGrab","map":"Hard Rock Mine"}}]`)
+			return
+		}
+		if tag := strings.TrimPrefix(r.URL.EscapedPath(), "/v1/players/%23"); tag != r.URL.EscapedPath() && !strings.HasPrefix(tag, "2Q0PLY8") {
+			e.others = append(e.others, tag)
+			if p, ok := e.people[tag]; ok {
+				io.WriteString(w, p)
+			} else {
+				w.WriteHeader(404)
+			}
+			return
+		}
 		e.auth, e.path = r.Header.Get("Authorization"), r.URL.EscapedPath()
 		if strings.HasSuffix(r.URL.Path, "/battlelog") {
 			w.WriteHeader(e.logCd)
+			if e.log != "" {
+				io.WriteString(w, e.log)
+				return
+			}
 			io.WriteString(w, `{"items":[{"battleTime":"`+bt(time.Now().Add(-20*time.Minute))+`","event":{"mode":"gemGrab"},"battle":{"mode":"gemGrab","type":"soloRanked","result":"victory","duration":100,"teams":[[{"tag":"#2Q0PLY8","brawler":{"id":16000000,"name":"SHELLY"}}],[{"tag":"#X"}]]}}]}`)
 			return
 		}
@@ -294,7 +317,7 @@ func TestBundledAssets(t *testing.T) {
 			t.Errorf("%s: %d %d", p, w.Code, w.Body.Len())
 		}
 	}
-	if w := e.do("GET", "/api/state", "", nil); !strings.Contains(w.Body.String(), `"version":"1.4.0"`) {
+	if w := e.do("GET", "/api/state", "", nil); !strings.Contains(w.Body.String(), `"version":"1.5.0"`) {
 		t.Errorf("version: %s", w.Body.String())
 	}
 }

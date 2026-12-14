@@ -24,6 +24,11 @@ type Settings struct {
 	Restored bool   `json:"restored"` // 1.2.6: those archived old overlays were brought back once
 	Fixed140 bool   `json:"fixed140"` // 1.4.0: ranked overlays got the cleaner battle log, no bobbing, "this session" wording
 	Year     int    `json:"year"`     // year the account was made, typed by the user (the game doesn't tell it); 0 = not set
+	// 1.5.0 Profile tab
+	Friends  []string `json:"friends,omitempty"`  // friends' tags for the race chart, up to 8
+	GoalElo  int      `json:"goalElo,omitempty"`  // Elo the player aims for; 0 = no goal
+	GoalDate string   `json:"goalDate,omitempty"` // by when, YYYY-MM-DD; "" = no date
+	NoScout  bool     `json:"noScout,omitempty"`  // true: don't look up the other players after a ranked match
 }
 
 // Session = one stream: counts wins/losses and Elo change from Start on.
@@ -122,6 +127,7 @@ func (s *Store) ResetProfile() error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.Settings.Key, s.Settings.Tag, s.Settings.Year = "", "", 0
+	s.Settings.Friends, s.Settings.GoalElo, s.Settings.GoalDate = nil, 0, ""
 	s.Session = Session{Start: time.Now().UTC()}
 	if err := s.saveLocked("settings.json", s.Settings); err != nil {
 		return err

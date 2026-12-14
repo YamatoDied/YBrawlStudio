@@ -19,7 +19,7 @@ var webFS embed.FS
 
 const appID = "ybrawl-studio"
 
-var version = "1.4.0"
+var version = "1.5.0"
 
 type Server struct {
 	store   *Store
@@ -82,6 +82,9 @@ func newServer(st *Store, f *Fetcher, port int) *Server {
 	})
 	s.mux.HandleFunc("GET /api/data", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, s.fetcher.Snapshot())
+	})
+	s.mux.HandleFunc("GET /api/profile", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, s.fetcher.Profile())
 	})
 	s.mux.HandleFunc("GET /api/overlays", func(w http.ResponseWriter, r *http.Request) {
 		list := s.store.Overlays()
@@ -166,6 +169,7 @@ func (s *Server) state(w http.ResponseWriter, r *http.Request) {
 		"settings": map[string]any{
 			"keySet": validKey(set.Key), "keyHint": hint, "tag": set.Tag, "lang": set.Lang,
 			"port": set.Port, "interval": set.Interval, "direct": set.Direct, "seeded": set.Seeded, "tidied": set.Tidied, "restored": set.Restored, "fixed140": set.Fixed140, "year": set.Year,
+			"friends": nonNil(set.Friends), "goalElo": set.GoalElo, "goalDate": set.GoalDate, "scout": !set.NoScout,
 		},
 		"status": s.fetcher.Status(),
 	})
@@ -173,17 +177,21 @@ func (s *Server) state(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) saveSettings(w http.ResponseWriter, r *http.Request) {
 	var b struct {
-		Key      *string `json:"key"`
-		Tag      *string `json:"tag"`
-		Lang     *string `json:"lang"`
-		Port     *int    `json:"port"`
-		Interval *int    `json:"interval"`
-		Direct   *bool   `json:"direct"`
-		Seeded   *bool   `json:"seeded"`
-		Tidied   *bool   `json:"tidied"`
-		Restored *bool   `json:"restored"`
-		Fixed140 *bool   `json:"fixed140"`
-		Year     *int    `json:"year"`
+		Key      *string   `json:"key"`
+		Tag      *string   `json:"tag"`
+		Lang     *string   `json:"lang"`
+		Port     *int      `json:"port"`
+		Interval *int      `json:"interval"`
+		Direct   *bool     `json:"direct"`
+		Seeded   *bool     `json:"seeded"`
+		Tidied   *bool     `json:"tidied"`
+		Restored *bool     `json:"restored"`
+		Fixed140 *bool     `json:"fixed140"`
+		Year     *int      `json:"year"`
+		Friends  *[]string `json:"friends"`
+		GoalElo  *int      `json:"goalElo"`
+		GoalDate *string   `json:"goalDate"`
+		Scout    *bool     `json:"scout"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<16)).Decode(&b); err != nil {
 		http.Error(w, "bad json", 400)
@@ -224,6 +232,20 @@ func (s *Server) saveSettings(w http.ResponseWriter, r *http.Request) {
 		if b.Fixed140 != nil {
 			x.Fixed140 = *b.Fixed140
 		}
+		if b.Friends != nil {
+			x.Friends = cleanFriends(*b.Friends, x.Tag)
+		}
+		if b.GoalElo != nil && *b.GoalElo >= 0 && *b.GoalElo <= 10000 {
+			x.GoalElo = *b.GoalElo
+		}
+		if b.GoalDate != nil {
+			if _, err := time.Parse("2006-01-02", *b.GoalDate); err == nil || *b.GoalDate == "" {
+				x.GoalDate = *b.GoalDate
+			}
+		}
+		if b.Scout != nil {
+			x.NoScout = !*b.Scout
+		}
 	})
 	if err != nil {
 		http.Error(w, err.Error(), 500)
@@ -233,8 +255,15 @@ func (s *Server) saveSettings(w http.ResponseWriter, r *http.Request) {
 		s.fetcher.Forget()
 		s.store.ResetSession()
 	}
-	if old.Key != set.Key || old.Tag != set.Tag || old.Direct != set.Direct || old.Interval != set.Interval {
+	if old.Key != set.Key || old.Tag != set.Tag || old.Direct != set.Direct || old.Interval != set.Interval || strings.Join(old.Friends, ",") != strings.Join(set.Friends, ",") {
 		s.fetcher.Wake()
 	}
 	writeJSON(w, map[string]bool{"ok": true})
+}
+
+func nonNil(a []string) []string {
+	if a == nil {
+		return []string{}
+	}
+	return a
 }

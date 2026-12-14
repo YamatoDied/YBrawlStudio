@@ -29,6 +29,7 @@ type Status struct {
 type Fetcher struct {
 	store   *Store
 	history *History
+	scout   *Scout
 	client  *http.Client
 	base    func(direct bool) string // replaced in tests
 	wake    chan struct{}
@@ -46,6 +47,7 @@ func newFetcher(st *Store) *Fetcher {
 	return &Fetcher{
 		store:   st,
 		history: &History{dir: st.dir},
+		scout:   &Scout{dir: st.dir},
 		client:  &http.Client{Timeout: 20 * time.Second},
 		base: func(direct bool) string {
 			if direct {
@@ -136,6 +138,18 @@ func (f *Fetcher) Update() Status {
 		f.mu.Unlock()
 		f.save.Unlock()
 		f.setStatus("ok", 200)
+		// 1.5.0: the other players of fresh ranked matches, today's maps and friends
+		ms, _, _, _, _ := f.history.AllMatches(tag, time.Now())
+		base0 := f.base(set.Direct)
+		f.scout.Run(tag, ms, set.Friends, !set.NoScout, time.Now(), func(path string) (json.RawMessage, int, error) {
+			f.save.Lock()
+			stale := gen != f.gen
+			f.save.Unlock()
+			if stale {
+				return nil, 0, fmt.Errorf("profile reset")
+			}
+			return f.get(base0+path, set.Key)
+		})
 	}
 	return f.Status()
 }
@@ -195,6 +209,8 @@ func (f *Fetcher) Snapshot() map[string]any {
 	if tag != "" {
 		out["stats"] = f.history.Stats(tag, sess.Start, time.Now())
 		out["elo"] = f.history.EloChanges(tag, time.Now(), 60)
+		out["last"], out["eloAvg"] = f.lastReport(tag, time.Now())
+		out["goal"] = map[string]any{"elo": st.GoalElo, "date": st.GoalDate}
 	}
 	if f.player != nil {
 		out["player"] = f.player
@@ -211,6 +227,9 @@ func (f *Fetcher) ResetProfile() error {
 	f.gen++
 	err := f.store.ResetProfile()
 	if e := f.history.Wipe(); err == nil {
+		err = e
+	}
+	if e := f.scout.Wipe(); err == nil {
 		err = e
 	}
 	f.Forget()

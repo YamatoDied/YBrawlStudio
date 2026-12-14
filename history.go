@@ -27,6 +27,18 @@ type Battle struct {
 	Trophies int    `json:"tc,omitempty"` // trophy change
 	Group    string `json:"g,omitempty"`  // who played (sorted tags), to join ranked rounds into one match
 	P        int    `json:"p,omitempty"`  // the update (poll) that first saw this battle, see Poll
+	// 1.5.0: details for the Profile tab. Battles saved by older versions don't have them.
+	Map   string `json:"map,omitempty"`
+	Star  int    `json:"star,omitempty"` // star player of the battle: 1 = me, 2 = a teammate, 3 = the other team
+	Mates []Pl   `json:"mates,omitempty"`
+	Foes  []Pl   `json:"foes,omitempty"`
+}
+
+// Pl is another player in a battle: tag, name and the brawler they played.
+type Pl struct {
+	Tag  string `json:"t"`
+	Name string `json:"n,omitempty"`
+	B    int    `json:"b,omitempty"`
 }
 
 // Poll is one successful update of the player, kept so each ranked match can show the Elo it gave or took.
@@ -43,12 +55,16 @@ type History struct {
 	mu      sync.Mutex
 	dir     string
 	tag     string
-	Since   time.Time `json:"since"`
-	Battles []Battle  `json:"battles"`
-	Polls   []Poll    `json:"polls,omitempty"`
-	lastOK  time.Time // last successful update in this run (not saved: after a restart the first update can't be trusted)
-	gap     time.Time // when an update found a full log with no battle we already had: older matches were missed
+	Since   time.Time      `json:"since"`
+	Battles []Battle       `json:"battles"`
+	Polls   []Poll         `json:"polls,omitempty"`
+	Names   map[int]string `json:"names,omitempty"` // brawler id -> name, as the battle log writes it
+	lastOK  time.Time      // last successful update in this run (not saved: after a restart the first update can't be trusted)
+	gap     time.Time      // when an update found a full log with no battle we already had: older matches were missed
 }
+
+// maxPolls: Elo updates kept for the Elo graph (only updates where something changed are kept). 1.4 kept 2000.
+const maxPolls = 40000
 
 // contGap: two updates further apart than this may have missed a match in between.
 const contGap = 10 * time.Minute
@@ -59,7 +75,7 @@ func historyFile(dir, tag string) string { return filepath.Join(dir, "history-"+
 func (h *History) Wipe() error {
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	h.tag, h.Since, h.Battles, h.Polls, h.lastOK, h.gap = "", time.Time{}, nil, nil, time.Time{}, time.Time{}
+	h.tag, h.Since, h.Battles, h.Polls, h.Names, h.lastOK, h.gap = "", time.Time{}, nil, nil, nil, time.Time{}, time.Time{}
 	var first error
 	for _, pat := range []string{"history-*.json", "history-*.json.tmp"} {
 		files, _ := filepath.Glob(filepath.Join(h.dir, pat))
@@ -76,17 +92,18 @@ func (h *History) load(tag string) {
 	if h.tag == tag {
 		return
 	}
-	h.tag, h.Since, h.Battles, h.Polls, h.lastOK, h.gap = tag, time.Time{}, nil, nil, time.Time{}, time.Time{}
+	h.tag, h.Since, h.Battles, h.Polls, h.Names, h.lastOK, h.gap = tag, time.Time{}, nil, nil, nil, time.Time{}, time.Time{}
 	if tag == "" {
 		return
 	}
 	var x struct {
-		Since   time.Time `json:"since"`
-		Battles []Battle  `json:"battles"`
-		Polls   []Poll    `json:"polls"`
+		Since   time.Time      `json:"since"`
+		Battles []Battle       `json:"battles"`
+		Polls   []Poll         `json:"polls"`
+		Names   map[int]string `json:"names"`
 	}
 	readJSON(historyFile(h.dir, tag), &x)
-	h.Since, h.Battles, h.Polls = x.Since, x.Battles, x.Polls
+	h.Since, h.Battles, h.Polls, h.Names = x.Since, x.Battles, x.Polls, x.Names
 }
 
 func parseBattleTime(s string) (time.Time, bool) {
@@ -110,6 +127,7 @@ func (h *History) addAt(tag string, logJSON []byte, elo *int, now time.Time) int
 			BattleTime string `json:"battleTime"`
 			Event      struct {
 				Mode string `json:"mode"`
+				Map  string `json:"map"`
 			} `json:"event"`
 			Battle struct {
 				Mode         string     `json:"mode"`
@@ -120,6 +138,7 @@ func (h *History) addAt(tag string, logJSON []byte, elo *int, now time.Time) int
 				TrophyChange int        `json:"trophyChange"`
 				Players      []player   `json:"players"`
 				Teams        [][]player `json:"teams"`
+				StarPlayer   *player    `json:"starPlayer"`
 			} `json:"battle"`
 		} `json:"items"`
 	}
@@ -190,18 +209,62 @@ func (h *History) addAt(tag string, logJSON []byte, elo *int, now time.Time) int
 		if mode == "" {
 			mode = it.Event.Mode
 		}
-		nb := Battle{T: it.BattleTime, Mode: mode, Type: b.Type, R: r, Dur: b.Duration, Trophies: b.TrophyChange, P: n}
+		nb := Battle{T: it.BattleTime, Mode: mode, Type: b.Type, R: r, Dur: b.Duration, Trophies: b.TrophyChange, P: n, Map: it.Event.Map}
 		people := b.Players
 		for _, team := range b.Teams {
 			people = append(people, team...)
 		}
 		nb.Group = groupKey(people)
+		mine := -1 // my team in a team battle
+		for i, team := range b.Teams {
+			for _, p := range team {
+				if sameTag(p.Tag, tag) {
+					mine = i
+				}
+			}
+		}
 		for _, p := range people {
+			if id, name := p.used(); id != 0 && name != "" {
+				if h.Names == nil {
+					h.Names = map[int]string{}
+				}
+				h.Names[id] = name
+			}
 			if sameTag(p.Tag, tag) {
-				if p.Brawler.ID != 0 {
-					nb.Brawler = p.Brawler.ID
-				} else if len(p.Brawlers) > 0 {
-					nb.Brawler = p.Brawlers[0].ID
+				nb.Brawler, _ = p.used()
+			}
+		}
+		for i, team := range b.Teams {
+			for _, p := range team {
+				if sameTag(p.Tag, tag) {
+					continue
+				}
+				id, _ := p.used()
+				x := Pl{Tag: cleanTag(p.Tag), Name: p.Name, B: id}
+				if i == mine {
+					nb.Mates = append(nb.Mates, x)
+				} else if mine >= 0 {
+					nb.Foes = append(nb.Foes, x)
+				}
+			}
+		}
+		if len(b.Teams) == 0 {
+			for _, p := range b.Players {
+				if !sameTag(p.Tag, tag) {
+					id, _ := p.used()
+					nb.Foes = append(nb.Foes, Pl{Tag: cleanTag(p.Tag), Name: p.Name, B: id})
+				}
+			}
+		}
+		if sp := b.StarPlayer; sp != nil && cleanTag(sp.Tag) != "" {
+			nb.Star = 3
+			if sameTag(sp.Tag, tag) {
+				nb.Star = 1
+			} else {
+				for _, m := range nb.Mates {
+					if m.Tag == cleanTag(sp.Tag) {
+						nb.Star = 2
+					}
 				}
 			}
 		}
@@ -212,8 +275,8 @@ func (h *History) addAt(tag string, logJSON []byte, elo *int, now time.Time) int
 	keep := added > 0 || !cont || len(h.Polls) == 0 || !sameInt(h.Polls[len(h.Polls)-1].Elo, elo)
 	if keep {
 		h.Polls = append(h.Polls, Poll{N: n, T: now, Elo: copyInt(elo), Cont: cont})
-		if len(h.Polls) > 2000 {
-			h.Polls = h.Polls[len(h.Polls)-2000:]
+		if len(h.Polls) > maxPolls {
+			h.Polls = h.Polls[len(h.Polls)-maxPolls:]
 		}
 	}
 	if added > 0 {
@@ -223,7 +286,7 @@ func (h *History) addAt(tag string, logJSON []byte, elo *int, now time.Time) int
 		}
 	}
 	if keep {
-		b, _ := json.Marshal(map[string]any{"since": h.Since, "battles": h.Battles, "polls": h.Polls})
+		b, _ := json.Marshal(map[string]any{"since": h.Since, "battles": h.Battles, "polls": h.Polls, "names": h.Names})
 		tmp := historyFile(h.dir, tag) + ".tmp"
 		if os.WriteFile(tmp, b, 0o600) == nil {
 			os.Rename(tmp, historyFile(h.dir, tag))
@@ -244,12 +307,26 @@ func copyInt(a *int) *int {
 
 type player struct {
 	Tag     string `json:"tag"`
+	Name    string `json:"name"`
 	Brawler struct {
-		ID int `json:"id"`
+		ID   int    `json:"id"`
+		Name string `json:"name"`
 	} `json:"brawler"`
 	Brawlers []struct {
-		ID int `json:"id"`
+		ID   int    `json:"id"`
+		Name string `json:"name"`
 	} `json:"brawlers"`
+}
+
+// used: the brawler this player played (id and name).
+func (p player) used() (int, string) {
+	if p.Brawler.ID != 0 {
+		return p.Brawler.ID, p.Brawler.Name
+	}
+	if len(p.Brawlers) > 0 {
+		return p.Brawlers[0].ID, p.Brawlers[0].Name
+	}
+	return 0, ""
 }
 
 // groupKey names the set of players in a battle. Rounds of one ranked match have the same players.
@@ -284,6 +361,40 @@ type Match struct {
 	Dur      int
 	LastT    string // battleTime of the last round
 	LastP    int    // the update that first showed the last round
+	FirstP   int    // the update that first showed the first round
+	// 1.5.0 details (empty for battles saved by older versions)
+	Mode     string
+	Map      string
+	Brawler  int
+	Seq      string // round results in the order played, like "wlw"
+	Stars    int    // rounds where I was the star player
+	StarSeen bool   // the game named a star player in some round
+	Trophies int    // trophy change (trophy games)
+	Mates    []Pl   // teammates in the last round
+	Foes     []Pl   // the other team in the last round
+}
+
+// detail copies the 1.5.0 details of one battle into the match.
+func (m *Match) detail(b Battle) {
+	if b.Mode != "" {
+		m.Mode = b.Mode
+	}
+	if b.Map != "" {
+		m.Map = b.Map
+	}
+	if b.Brawler != 0 {
+		m.Brawler = b.Brawler
+	}
+	if b.Star == 1 {
+		m.Stars++
+	}
+	if b.Star != 0 {
+		m.StarSeen = true
+	}
+	if len(b.Mates) > 0 || len(b.Foes) > 0 {
+		m.Mates, m.Foes = b.Mates, b.Foes
+	}
+	m.Seq += b.R
 }
 
 const roundGap = 8 * time.Minute // longest pause between two rounds of one match
@@ -308,17 +419,20 @@ func Matches(bs []Battle, now time.Time) []Match {
 		}
 		if !isRanked(b) {
 			closeCur()
-			out = append(out, Match{End: t, R: b.R, Rounds: 1, Dur: b.Dur, LastT: b.T, LastP: b.P})
+			m := Match{End: t, R: b.R, Rounds: 1, Dur: b.Dur, LastT: b.T, LastP: b.P, FirstP: b.P, Trophies: b.Trophies}
+			m.detail(b)
+			out = append(out, m)
 			continue
 		}
 		join := cur != nil && cur.Wins < 2 && cur.Losses < 2 && t.Sub(curLast) <= roundGap && t.Sub(curLast) >= 0 &&
 			(b.Group == "" || curGroup == "" || b.Group == curGroup)
 		if !join {
 			closeCur()
-			cur = &Match{Ranked: true}
+			cur = &Match{Ranked: true, FirstP: b.P}
 			curGroup = b.Group
 		}
 		cur.Rounds++
+		cur.detail(b)
 		cur.Dur += b.Dur
 		cur.End = t
 		cur.LastT, cur.LastP = b.T, b.P
@@ -515,4 +629,17 @@ func eloChanges(bs []Battle, polls []Poll, now time.Time, last int) map[string]i
 		}
 	}
 	return out
+}
+
+// AllMatches gives every tracked match of the player, oldest first, with the Elo updates and brawler names.
+func (h *History) AllMatches(tag string, now time.Time) ([]Match, []Poll, map[int]string, time.Time, map[string]int) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.load(tag)
+	names := map[int]string{}
+	for k, v := range h.Names {
+		names[k] = v
+	}
+	polls := append([]Poll(nil), h.Polls...)
+	return Matches(h.Battles, now), polls, names, h.Since, eloChanges(h.Battles, h.Polls, now, 0)
 }
